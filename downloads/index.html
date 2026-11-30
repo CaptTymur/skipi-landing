@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Download Skipi</title>
-    <meta name="description" content="Download Skipi Seafarer, Skipi Crewing, Skipi Broker or Skipi On Board for desktop and mobile devices.">
+    <meta name="description" content="Download Skipi — one app for the Seafarer, Crewing and Chartering profiles — or Skipi On Board, for desktop and mobile devices.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://skipi.app/downloads">
 
@@ -557,10 +557,10 @@
 <script>
     const products = {
         seafarer: {
-            label: "Seafarer",
-            title: "Skipi Seafarer",
+            label: "Skipi",
+            title: "Skipi",
             icon: "/assets/app-icons/skipi-seafarer.png",
-            description: "For seafarers: documents, seafarer CV, certificate expiry dates, document packs and vessel profile.",
+            description: "One app for every profile — Seafarer, Crewing and Chartering. You choose the profile when you register; the app opens the workplace of your account.",
             email: "info@skipi.app",
             requestEmail: "seafarer@skipi.app",
             mobile: {
@@ -601,89 +601,6 @@
                         ["DEB", "https://github.com/CaptTymur/skipi.app/releases/download/v0.4.205/Skipi_0.4.205_amd64.deb", true],
                         ["AppImage", "https://github.com/CaptTymur/skipi.app/releases/download/v0.4.205/Skipi_0.4.205_amd64.AppImage", false],
                         ["RPM", "https://github.com/CaptTymur/skipi.app/releases/download/v0.4.205/Skipi-0.4.205-1.x86_64.rpm", false]
-                    ]
-                }
-            }
-        },
-        crewing: {
-            label: "Crewing",
-            title: "Skipi Crewing",
-            icon: "/assets/app-icons/skipi-crewing.png",
-            description: "For crewing teams: vacancies, applications, seafarer profile, mailings and analytics.",
-            email: "info@skipi.app",
-            requestEmail: "crewing@skipi.app",
-            mobile: {
-                android: {
-                    version: "0.4.132 / 4132",
-                    testingUrl: "https://play.google.com/apps/testing/app.skipi.crewing.mobile",
-                    installUrl: null,
-                    note: "Closed testing: open the testing page with the Google account that has been added to the test group."
-                }
-            },
-            desktop: {
-                windows: {
-                    title: "Windows",
-                    version: "v0.4.135",
-                    text: "Windows 10/11, 64-bit build. After installation the app will ask for an authorization token.",
-                    links: [
-                        ["EXE", "https://github.com/CaptTymur/skipi-crewing/releases/download/v0.4.135/Skipi.Crewing_0.4.135_x64-setup.exe", true],
-                        ["MSI", "https://github.com/CaptTymur/skipi-crewing/releases/download/v0.4.135/Skipi.Crewing_0.4.135_x64_en-US.msi", false]
-                    ]
-                },
-                macos: {
-                    title: "macOS",
-                    version: "v0.4.135",
-                    text: "Choose the build for your Mac: Apple Silicon (M1/M2/M3/M4) or Intel. If Gatekeeper warns, open the app with a right-click → 'Open'.",
-                    links: [
-                        ["DMG (Apple Silicon)", "https://github.com/CaptTymur/skipi-crewing/releases/download/v0.4.135/Skipi.Crewing_0.4.135_aarch64.dmg", true],
-                        ["DMG (Intel)", "https://github.com/CaptTymur/skipi-crewing/releases/download/v0.4.135/Skipi.Crewing_0.4.135_x64.dmg", false]
-                    ]
-                },
-                linux: {
-                    title: "Linux",
-                    version: "v0.4.135",
-                    text: "For Debian/Ubuntu use DEB. For other distributions AppImage is more convenient.",
-                    links: [
-                        ["DEB", "https://github.com/CaptTymur/skipi-crewing/releases/download/v0.4.135/Skipi.Crewing_0.4.135_amd64.deb", true],
-                        ["AppImage", "https://github.com/CaptTymur/skipi-crewing/releases/download/v0.4.135/Skipi.Crewing_0.4.135_amd64.AppImage", false],
-                        ["RPM", "https://github.com/CaptTymur/skipi-crewing/releases/download/v0.4.135/Skipi.Crewing-0.4.135-1.x86_64.rpm", false]
-                    ]
-                }
-            }
-        },
-        broker: {
-            label: "Broker",
-            title: "Skipi Broker",
-            icon: "/assets/app-icons/skipi-broker.png",
-            description: "For brokers and operators: market information, Telegram bot workflows and desktop access.",
-            email: "broker@skipi.app",
-            requestEmail: "broker@skipi.app",
-            mobile: false,
-            desktop: {
-                windows: {
-                    title: "Windows",
-                    version: "v0.1.151",
-                    text: "Windows 10/11, 64-bit. EXE installer.",
-                    links: [
-                        ["EXE", "https://github.com/CaptTymur/skipi-broker/releases/download/v0.1.151/Skipi.Broker_0.1.151_x64-setup.exe", true]
-                    ]
-                },
-                macos: {
-                    title: "macOS",
-                    version: "v0.1.151",
-                    text: "Universal DMG for Apple Silicon and Intel, notarized by Apple — runs without Gatekeeper warnings.",
-                    links: [
-                        ["DMG", "https://github.com/CaptTymur/skipi-broker/releases/download/v0.1.151/Skipi.Broker_0.1.151_universal.dmg", true]
-                    ]
-                },
-                linux: {
-                    title: "Linux",
-                    version: "v0.1.151",
-                    text: "For Debian/Ubuntu use DEB. For other distributions AppImage or RPM is more convenient.",
-                    links: [
-                        ["AppImage", "https://github.com/CaptTymur/skipi-broker/releases/download/v0.1.151/Skipi.Broker_0.1.151_amd64.AppImage", true],
-                        ["DEB", "https://github.com/CaptTymur/skipi-broker/releases/download/v0.1.151/Skipi.Broker_0.1.151_amd64.deb", false],
-                        ["RPM", "https://github.com/CaptTymur/skipi-broker/releases/download/v0.1.151/Skipi.Broker-0.1.151-1.x86_64.rpm", false]
                     ]
                 }
             }

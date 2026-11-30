@@ -981,7 +981,7 @@ check("DL1 downloads/index.html: англоязычная страница "
 check("DL2 downloads: ссылки на артефакты релизов живы "
       "(github releases + Google Play + App Store)",
       bool(dl)
-      and dl.count("https://github.com/CaptTymur/") >= 10
+      and dl.count("https://github.com/CaptTymur/") >= 8  # one Skipi app (6 links) + On Board (2+), owner 30.11.2026
       and "https://play.google.com/store/apps/details?id=app.skipi.seafarer" in dl
       and APPSTORE_URL in dl)
 
@@ -993,7 +993,7 @@ check("DL2 downloads: ссылки на артефакты релизов жив
 # блоку пропустил бы мутации «ссылка уехала в crewing» и «android↔ios
 # поменяли местами». Вторая половина — кнопка шаблона.
 _sf_start = dl.find("seafarer: {")
-_sf_end = dl.find("crewing: {", _sf_start + 1) if _sf_start >= 0 else -1
+_sf_end = dl.find("onboard: {", _sf_start + 1) if _sf_start >= 0 else -1
 seafarer_block = dl[_sf_start:_sf_end] if 0 <= _sf_start < _sf_end else ""
 ios_block = re.search(r"\bios:\s*\{[^}]*\}", seafarer_block)
 check("DL4 downloads: App Store у Seafarer/ios — в блоке seafarer под-блок "
@@ -1519,3 +1519,13 @@ passed = sum(1 for _, ok in results if ok)
 total = len(results)
 print(f"\n{passed}/{total} checks passed")
 sys.exit(0 if passed == total else 1)
+
+
+# DL5 (owner 30.11.2026, cases 231 / 204 / 229): one app. The separate Skipi Crewing and
+# Skipi Broker builds (token sign-in, old architecture) are no longer offered for download.
+check("DL5 downloads: одно приложение Skipi — отдельных сборок Crewing и Broker нет",
+      bool(dl)
+      and "skipi-crewing/releases" not in dl
+      and "skipi-broker/releases" not in dl
+      and "Skipi Crewing" not in dl and "Skipi Broker" not in dl and "Skipi Seafarer" not in dl
+      and 'title: "Skipi",' in dl)
