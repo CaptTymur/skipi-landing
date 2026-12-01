@@ -1048,16 +1048,18 @@ check(f"DA1 {DEL_PAGE}: содержательная страница на {DEL_
       f"canonical={canonical_of(delp)} og:url={og_url_of(delp)} "
       f"hreflang={hreflangs_of(delp)}")
 
-# DA2: Google требует назвать приложение ИМЕНЕМ ИЗ ЛИСТИНГА. Проверяем по
-# ВИДИМОМУ тексту (в <meta> имя ревьюер не увидит), плюс остальные
-# поверхности одного аккаунта.
-DEL_SURFACES = ("Skipi Seafarer", "Skipi Assistant", "Skipi Crewing",
-                "Skipi Broker")
-missing_surface = [n for n in DEL_SURFACES if n not in delp_text]
-check("DA2 страница удаления называет приложение именем из листинга "
-      f"«Skipi Seafarer» и остальные поверхности одного аккаунта "
-      f"{DEL_SURFACES} — в ВИДИМОМ тексте",
-      not missing_surface, f"нет в видимом тексте: {missing_surface}")
+# DA2: Google требует назвать приложение ИМЕНЕМ ИЗ ЛИСТИНГА. С 12.2026 оно
+# одно — «Skipi» (дело № 229): проверяем по ВИДИМОМУ тексту (в <meta> имя
+# ревьюер не увидит), что приложение названо «Skipi» и что старых названий
+# отдельных продуктов на странице нет нигде, включая <meta>.
+DEL_OLD_NAMES = ("Skipi Seafarer", "Skipi Assistant", "Skipi Crewing",
+                 "Skipi Broker")
+old_names_left = [n for n in DEL_OLD_NAMES if n in delp]
+check("DA2 страница удаления называет приложение именем из листинга «Skipi» "
+      f"(в ВИДИМОМ тексте) и не содержит старых названий {DEL_OLD_NAMES}",
+      "the Skipi app" in delp_text and "In the app Skipi" in re.sub(r"\s+", " ", delp_text)
+      and not old_names_left,
+      f"старые названия: {old_names_left}; видимый текст: {delp_text[:200]}")
 
 # DA3: канал запроса = mailto с готовой темой. Отдельно href (кликабельно)
 # и отдельно тема письма в видимом тексте (её человек перепишет руками,
