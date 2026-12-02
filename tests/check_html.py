@@ -1517,6 +1517,17 @@ for page in PRESENCE_PAGES:
 # Счёт снимается РОВНО здесь. Ошибка 10.09: подсчёт стоял на 400 строк выше,
 # и всё, что дописывали ниже, не попадало ни в счёт, ни в код возврата —
 # суита печатала «158/158 passed» при двух красных и выходила с нулём.
+# SI1 (case 397): a signed-in visitor gets no "Log in" — the site asks the account server and
+# shows who is signed in plus the two ways in (Skipi web, desktop app).
+_si_js = read("assets/signed-in.js")
+check("SI1 вошедшему не предлагают Log in: скрипт на главной и трёх страницах профилей",
+      all('<script src="/assets/signed-in.js" defer></script>' in read(f)
+          for f in ("index.html", "seafarer/index.html", "crewing/index.html", "chartering/index.html"))
+      and 'ACCOUNT + "/api/site/session", { credentials: "include" }' in _si_js
+      and '"Open Skipi web"' in _si_js and '"/downloads", "Desktop app"' in _si_js
+      and "innerHTML" not in _si_js
+      and ".signed-in-gone { display: none !important; }" in read("assets/journey.css"))
+
 passed = sum(1 for _, ok in results if ok)
 total = len(results)
 print(f"\n{passed}/{total} checks passed")

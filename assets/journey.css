@@ -400,3 +400,27 @@ footer.legal-foot {
     .hint { animation: none; }
     .cta, .ghost { transition: none; }
 }
+
+/* ── человек уже вошёл (дело № 397): вместо «Log in» — кто вошёл и куда идти ── */
+.signed-in-gone { display: none !important; }
+.signed-in {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.88rem;
+    color: var(--ink);
+}
+.signed-in-corner {
+    position: fixed;
+    top: 0.9rem;
+    right: 1.4rem;
+    z-index: 10;
+}
+.signed-in-who { max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.signed-in-who b { font-weight: 600; }
+.signed-in-desktop { border-bottom: 1px solid currentColor; white-space: nowrap; }
+.signed-in .cta { white-space: nowrap; }
+@media (max-width: 640px) {
+    .signed-in-who { display: none; }
+    .signed-in { gap: 0.7rem; }
+}
