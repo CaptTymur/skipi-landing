@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Skipi for Claude and ChatGPT — connect your Skipi account to your AI assistant</title>
-    <meta name="description" content="Connect Skipi to Claude or ChatGPT: your assistant works from your seafarer profile, document expiry dates and sea service, and can update your profile when you ask. You can disconnect at any time.">
+    <meta name="description" content="Connect Skipi to Claude or ChatGPT: your assistant works from your seafarer profile, documents and sea service, and can enter records into Skipi for you when you ask. You can disconnect at any time.">
     <meta name="author" content="Skipi">
     <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="index, follow">
@@ -186,7 +186,7 @@
     <div class="container">
         <span class="kicker">Skipi connector</span>
         <h1>Skipi for Claude and ChatGPT</h1>
-        <p class="thesis-line">Connect your Skipi account to the AI assistant you already use. Your professional context &mdash; profile, documents, sea service &mdash; becomes part of every chat, and the assistant can update your profile when you ask.</p>
+        <p class="thesis-line">Connect your Skipi account to the AI assistant you already use. Your professional context &mdash; profile, documents, sea service &mdash; becomes part of every chat, and the assistant can enter into Skipi what you would enter yourself, when you ask.</p>
     </div>
 </section>
 
@@ -196,12 +196,15 @@
         <p>The Skipi connector is a remote MCP server at <strong>https://mcp.skipi.app/mcp</strong>. Once you connect it and sign in with your Skipi account, your assistant gets these tools:</p>
         <ul>
             <li><strong>My Skipi profile, documents and sea service</strong> &mdash; your rank, availability, nationality, visas, languages, preferred vessel types and expected salary; the list of your documents with validity dates and expiry status; your sea service history.</li>
-            <li><strong>Change my Skipi profile</strong> &mdash; only if you allowed changes when connecting: the assistant can set your availability date, English level and expected salary when you ask it to.</li>
+            <li><strong>What I can read and enter in Skipi</strong> &mdash; the list of everything the assistant can read and enter for you, across all Skipi modules.</li>
+            <li><strong>Read from Skipi</strong> &mdash; your own records with what is needed to change them: sea service contracts, documents (titles and dates), the vessel you are checked in on, your conversations with companies, documents the assistant saved.</li>
+            <li><strong>Enter into Skipi</strong> and <strong>Change my Skipi profile</strong> &mdash; only if you allowed changes when connecting. At your request the assistant can: change profile fields; add or change a sea service contract; change a document&rsquo;s title, dates and issuer; check you in on a vessel and post on its board; rate a port, a vessel or a plugin; apply to a vacancy and message a company in your name; save a text it prepared for you (a CV, a letter, a checklist) to your account. When Skipi adds a module, the same becomes possible there.</li>
             <li><strong>Search Skipi</strong> &mdash; find vessels, companies, vacancies and other public records on the Skipi board.</li>
             <li><strong>Fetch</strong> &mdash; open one record from the search results in full.</li>
             <li><strong>Connection status</strong> &mdash; how the connector is connected.</li>
         </ul>
-        <p>Before anything is written, the assistant shows you the exact change in the chat and asks you to confirm it. Every change it has made is listed in your Skipi account under <strong>Done by the assistant</strong>, with a <strong>Put it back</strong> button. The connector changes nothing else in your account, deletes nothing, and never returns document numbers, phone numbers, your address, next-of-kin details or the document files themselves.</p>
+        <p>Before anything is written, the assistant shows you the exact entry in the chat and asks you to confirm it. Everything it has done is listed in your Skipi account under <strong>Done by the assistant</strong>; where possible there is a <strong>Put it back</strong> button. An application to a vacancy and a message to a company cannot be taken back.</p>
+        <p>The assistant cannot delete your data, pay, change your sign-in or password, close your account or upload files. It never receives document numbers, phone numbers, your address, next-of-kin details, the names of your crewmates or the document files themselves.</p>
         <p>If you connected Skipi before this was added, your connection stays read-only until you connect it again.</p>
 
         <hr class="divider">
@@ -234,7 +237,8 @@
             <li>&ldquo;Which of my documents should I renew first?&rdquo;</li>
             <li>&ldquo;Help me get ready for my next contract &mdash; what should I check?&rdquo;</li>
             <li>&ldquo;Summarise my sea service for a CV or an interview.&rdquo;</li>
-            <li>&ldquo;Set my availability date to 15 January.&rdquo;</li>
+            <li>&ldquo;Add my last contract to my sea service: Master on MV &hellip;, January to May.&rdquo;</li>
+            <li>&ldquo;Write my CV from my Skipi record and save it to Skipi.&rdquo;</li>
         </ul>
 
         <hr class="divider">
