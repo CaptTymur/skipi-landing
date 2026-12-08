@@ -426,10 +426,13 @@ REDIRECTS = {
     "ru/story/index.html": "/story/",
     "hi/story/index.html": "/story/",
     "id/story/index.html": "/story/",
-    # английский переехал на главный адрес (owner 03.09, решение 2):
-    # /en/-двойники этих двух страниц теперь ведут на верхний уровень
-    "en/for-companies/index.html": "/for-companies/",
-    "en/presentation/index.html": "/presentation/",
+    # owner 08.12.2026 (дело 612): /for-companies/ и /presentation/ описывали
+    # отдельные приложения, токены и Broker — сняты до переписывания под одно
+    # приложение Skipi; текст в истории git. /en/-двойники ведут сразу на главную.
+    "en/for-companies/index.html": "/",
+    "en/presentation/index.html": "/",
+    "for-companies/index.html": "/",
+    "presentation/index.html": "/",
 }
 for page, target in REDIRECTS.items():
     html = read(page)
@@ -448,28 +451,12 @@ check("R2 зеркало /en/ и /en/story/ живое, не заглушка",
       all(k not in REDIRECTS and "http-equiv=\"refresh\"" not in read(k)
           for k in EN_MIRROR))
 
-# ── Группа T: английский на главном адресе (owner 03.09, решение 2) ─
-TOP_LEVEL_EN = {
-    "for-companies/index.html": ("/for-companies/", "Intelligence for companies"),
-    "presentation/index.html":  ("/presentation/", "How Skipi works"),
-}
-for page, (url, title_part) in TOP_LEVEL_EN.items():
-    html = read(page)
-    head = html.split(">", 2)[1] + ">" if html else ""
-    ok = (bool(html)
-          and 'lang="en"' in head
-          and f'<title>' in html and title_part in html
-          and f'<link rel="canonical" href="{SITE}{url}">' in html
-          and "http-equiv=\"refresh\"" not in html)   # это контент, не заглушка
-    check(f"T1 {page}: англоязычная содержательная страница на главном "
-          f"адресе (lang=\"en\", canonical → {url})", ok)
-    check(f"T2 {page}: внутри нет ссылок на /en/-двойники "
-          f"(английский теперь верхний уровень)",
-          bool(html) and "/en/" not in html,
-          "остались /en/-ссылки")
-    check(f"T3 sitemap: {url} есть, /en{url} нет",
-          f"<loc>{SITE}{url}</loc>" in read("sitemap.xml")
-          and f"<loc>{SITE}/en{url}</loc>" not in read("sitemap.xml"))
+# ── Группа T: сняты до переписывания (owner 08.12.2026, дело 612) ─
+# Прежде (owner 03.09) здесь держались содержательные /for-companies/ и
+# /presentation/. Теперь они заглушки-переходы (группа R) и вне sitemap.
+for url in ("/for-companies/", "/presentation/", "/en/for-companies/", "/en/presentation/"):
+    check(f"T1 sitemap: {url} нет (страница снята, дело 612)",
+          f"<loc>{SITE}{url}</loc>" not in read("sitemap.xml"))
 
 
 # ── Группа X: сайт англоязычный (owner 03.09) ──────────────────────
@@ -981,7 +968,7 @@ check("DL1 downloads/index.html: англоязычная страница "
 check("DL2 downloads: ссылки на артефакты релизов живы "
       "(github releases + Google Play + App Store)",
       bool(dl)
-      and dl.count("https://github.com/CaptTymur/") >= 8  # one Skipi app (6 links) + On Board (2+), owner 30.11.2026
+      and dl.count("https://github.com/CaptTymur/") >= 6  # one Skipi app: 6 desktop files (On Board снят, owner 08.12.2026, дело 612)
       and "https://play.google.com/store/apps/details?id=app.skipi.seafarer" in dl
       and APPSTORE_URL in dl)
 
@@ -993,7 +980,7 @@ check("DL2 downloads: ссылки на артефакты релизов жив
 # блоку пропустил бы мутации «ссылка уехала в crewing» и «android↔ios
 # поменяли местами». Вторая половина — кнопка шаблона.
 _sf_start = dl.find("seafarer: {")
-_sf_end = dl.find("onboard: {", _sf_start + 1) if _sf_start >= 0 else -1
+_sf_end = dl.find("const channelLabels", _sf_start + 1) if _sf_start >= 0 else -1
 seafarer_block = dl[_sf_start:_sf_end] if 0 <= _sf_start < _sf_end else ""
 ios_block = re.search(r"\bios:\s*\{[^}]*\}", seafarer_block)
 check("DL4 downloads: App Store у Seafarer/ios — в блоке seafarer под-блок "
@@ -1005,6 +992,11 @@ check("DL4 downloads: App Store у Seafarer/ios — в блоке seafarer по�
       f"seafarer-блок {'найден' if seafarer_block else 'НЕ найден'}, "
       f"ios-под-блок {'найден' if ios_block else 'НЕ найден'}, "
       f"кнопка {'есть' if 'Download on the App Store' in dl else 'нет'}")
+
+# DL5 (owner 08.12.2026, дело 612): продукт один — приложение Skipi (канон п.1).
+# Сентябрьский Skipi On Board со страницы загрузок снят: ни продукта, ни ссылок.
+check("DL5 downloads: только приложение Skipi — On Board и skipi-onboard не предлагаются",
+      bool(dl) and "onboard" not in dl.lower() and "on board" not in dl.lower())
 
 dl_stub = read("download.html")
 check("DL3 download.html: англоязычная заглушка-переход на /downloads "
@@ -1441,7 +1433,6 @@ check(f"G7 sitemap.xml: каждый из {len(sm_locs)} <loc> ведёт на "
 LTD_PAGES = (
     "index.html", "en/index.html", "story/index.html", "en/story/index.html",
     "downloads/index.html", "support/index.html", "invest/index.html",
-    "for-companies/index.html", "presentation/index.html",
     "pricing/index.html", "refunds/index.html",
     "terms.html", "privacy.html", "ip-notice.html",
 )

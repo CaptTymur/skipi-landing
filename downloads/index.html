@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Download Skipi</title>
-    <meta name="description" content="Download Skipi — one app for the Seafarer, Crewing and Chartering profiles — or Skipi On Board, for desktop and mobile devices.">
+    <meta name="description" content="Download Skipi — one app for the Seafarer, Crewing and Chartering profiles — for Windows, macOS, Linux, iPhone and Android.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://skipi.app/downloads">
 
@@ -602,33 +602,12 @@
                     ]
                 }
             }
-        },
-        onboard: {
-            label: "On Board",
-            title: "Skipi On Board",
-            icon: "/assets/app-icons/skipi-onboard.png",
-            description: "For the seafarer - vessel - ship company chain: onboarding, handover and working checklists.",
-            email: "info@skipi.app",
-            requestEmail: "info@skipi.app",
-            mobile: false,
-            desktop: {
-                linux: {
-                    title: "Linux",
-                    version: "v0.1.0",
-                    text: "First release for Linux. AppImage suits most distributions; for Debian/Ubuntu you can use DEB.",
-                    links: [
-                        ["AppImage", "https://github.com/CaptTymur/skipi-onboard/releases/download/v0.1.0/Skipi.On.Board_0.1.0_amd64.AppImage", true],
-                        ["DEB", "https://github.com/CaptTymur/skipi-onboard/releases/download/v0.1.0/Skipi.On.Board_0.1.0_amd64.deb", false]
-                    ],
-                    note: 'Update manifest: <a href="https://github.com/CaptTymur/skipi-onboard/releases/latest/download/latest.json">latest.json</a>'
-                }
-            }
         }
     };
 
     const channelLabels = {
         desktop: ["Desktop", "▣", "Build for Windows, macOS or Linux."],
-        mobile: ["Mobile", "▥", "Google Play and the App Store; testing programs where a public release is not out yet."]
+        mobile: ["Mobile", "▥", "iPhone and Android: the App Store and Google Play."]
     };
 
     const platformLabels = {
@@ -667,6 +646,9 @@
     }
 
     function applySingleChoiceDefaults() {
+        // One Skipi app (case 612, owner 08.12.2026): with a single product there is nothing to choose.
+        const productKeys = Object.keys(products);
+        if (!state.product && productKeys.length === 1) state.product = productKeys[0];
         const product = state.product ? products[state.product] : null;
         if (!product) return;
 
@@ -999,7 +981,7 @@
     function renderCrumbs() {
         const product = state.product ? products[state.product] : null;
         const parts = [];
-        if (state.product) {
+        if (state.product && Object.keys(products).length > 1) {
             parts.push('<button type="button" data-action="go-products">Products</button>');
             parts.push(`<span>${escapeHtml(product.label)}</span>`);
         }
