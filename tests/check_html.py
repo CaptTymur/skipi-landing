@@ -60,6 +60,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 ASSISTANT = "https://assistant.skipi.app"
+# owner 08.12.2026 (дело 612; канон п.13): человек начинает в account.skipi.app,
+# assistant.skipi.app ему не показывается; глава об ассистенте ведёт на /ai/.
+ACCOUNT = "https://account.skipi.app/"
+AI_PAGE = "/ai/"
 
 # Язык сайта = АНГЛИЙСКИЙ и только он (owner-решение 03.09).
 # Живой контент: корень / и /story/ (+ зеркало /en/ и /en/story/).
@@ -95,7 +99,7 @@ FORK_ROLES = {
 }
 # I1 (owner-решение 14.08): допустимые href для .cta — РОВНО эти три
 # SaaS-входа, не «любая ссылка».
-CTA_ALLOWED = set(FORK_HREFS) | {ASSISTANT}
+CTA_ALLOWED = set(FORK_HREFS) | {ACCOUNT, AI_PAGE}
 
 WHATIS_LABEL = {
     "root": "What is Skipi",
@@ -310,6 +314,10 @@ for loc, (entry_rel, story_rel, story_href, lang) in LOCALES.items():
     asec = section_of(story, "assistant")
     check(f"S3[{loc}] глава ИИ-помощник: identity-канон {IDENTITY[loc]}",
           bool(asec) and all(s in asec for s in IDENTITY[loc]))
+    # S8 (owner 08.12.2026, дело 612): ни одна ссылка входа и story не ведёт
+    # человека на assistant.skipi.app (канон п.13)
+    check(f"S8[{loc}] вход и story без ссылок на assistant.skipi.app",
+          ASSISTANT not in entry and ASSISTANT not in story)
 
     psec = section_of(story, "apps")
     check(f"S4[{loc}] глава Приложения: Seafarer/Crewing/Chartering "
@@ -322,13 +330,13 @@ for loc, (entry_rel, story_rel, story_href, lang) in LOCALES.items():
           bool(csec) and all(c in csec.lower() for c in CONTOURS[loc]))
 
     ssec = section_of(story, "start")
-    check(f"S6[{loc}] финал: «{START_LABEL[loc]}» → assistant",
-          bool(ssec) and f'href="{ASSISTANT}"' in ssec
+    check(f"S6[{loc}] финал: «{START_LABEL[loc]}» → account.skipi.app",
+          bool(ssec) and f'href="{ACCOUNT}"' in ssec
           and START_LABEL[loc] in ssec)
 
     check(f"S7[{loc}] из любой точки шаг «начать»: постоянная "
           f"cta-ссылка в шапке story",
-          bool(story) and f'href="{ASSISTANT}"' in
+          bool(story) and f'href="{ACCOUNT}"' in
           (story.split("</header>", 1)[0] if "</header>" in story else ""))
 
     # ── Группа I (по-локально): CTA и внешние хосты ────────────────
@@ -338,8 +346,8 @@ for loc, (entry_rel, story_rel, story_href, lang) in LOCALES.items():
                  for m in [re.search(r'href="([^"]+)"', c)] if m]
         cta_ok = (bool(ctas) and len(hrefs) == len(ctas)
                   and all(h in CTA_ALLOWED for h in hrefs))
-        check(f"I1[{loc}] {rel}: каждый .cta → страница профиля или "
-              f"assistant ({len(ctas)} шт.)",
+        check(f"I1[{loc}] {rel}: каждый .cta → страница профиля, "
+              f"account.skipi.app или /ai/ ({len(ctas)} шт.)",
               cta_ok)
         bad = external_hosts(html) - ALLOWED_HOSTS
         check(f"I2[{loc}] {rel}: без новых внешних CDN",
