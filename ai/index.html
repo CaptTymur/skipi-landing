@@ -4,20 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Skipi for Claude and ChatGPT — connect your Skipi account to your AI assistant</title>
-    <meta name="description" content="Connect Skipi to Claude or ChatGPT: search Skipi vacancies and let your assistant read your seafarer profile, document expiry dates and sea service. Read-only, you can disconnect at any time.">
+    <meta name="description" content="Connect Skipi to Claude or ChatGPT: your assistant works from your seafarer profile, document expiry dates and sea service, and can update your profile when you ask. You can disconnect at any time.">
     <meta name="author" content="Skipi">
     <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="index, follow">
 
     <meta property="og:title" content="Skipi for Claude and ChatGPT">
-    <meta property="og:description" content="Connect Skipi to your AI assistant: vacancies, your profile, document expiry dates and sea service. Read-only.">
+    <meta property="og:description" content="Connect Skipi to your AI assistant: your profile, document expiry dates, sea service and the Skipi board &mdash; your professional context in every chat.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://skipi.app/ai/">
     <meta property="og:site_name" content="Skipi">
     <meta property="og:image" content="https://skipi.app/presentation/img/slide-1.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Skipi for Claude and ChatGPT">
-    <meta name="twitter:description" content="Connect Skipi to your AI assistant: vacancies, your profile, document expiry dates and sea service. Read-only.">
+    <meta name="twitter:description" content="Connect Skipi to your AI assistant: your profile, document expiry dates, sea service and the Skipi board &mdash; your professional context in every chat.">
     <meta name="twitter:image" content="https://skipi.app/presentation/img/slide-1.jpg">
 
     <link rel="canonical" href="https://skipi.app/ai/">
@@ -164,7 +164,7 @@
                 "@type": "WebPage",
                 "url": "https://skipi.app/ai/",
                 "name": "Skipi for Claude and ChatGPT",
-                "description": "Connect Skipi to your AI assistant: vacancies, your profile, document expiry dates and sea service. Read-only.",
+                "description": "Connect Skipi to your AI assistant: your profile, document expiry dates, sea service and the Skipi board &mdash; your professional context in every chat.",
                 "about": { "@id": "https://skipi.app/#organization" }
             }
         ]
@@ -186,21 +186,23 @@
     <div class="container">
         <span class="kicker">Skipi connector</span>
         <h1>Skipi for Claude and ChatGPT</h1>
-        <p class="thesis-line">Connect your Skipi account to the AI assistant you already use. It can search Skipi vacancies and read your own seafarer data. Read-only.</p>
+        <p class="thesis-line">Connect your Skipi account to the AI assistant you already use. Your professional context &mdash; profile, documents, sea service &mdash; becomes part of every chat, and the assistant can update your profile when you ask.</p>
     </div>
 </section>
 
 <section class="copy">
     <div class="container">
         <h2>What the connector does</h2>
-        <p>The Skipi connector is a remote MCP server at <strong>https://mcp.skipi.app/mcp</strong>. Once you connect it and sign in with your Skipi account, your assistant gets four read-only tools:</p>
+        <p>The Skipi connector is a remote MCP server at <strong>https://mcp.skipi.app/mcp</strong>. Once you connect it and sign in with your Skipi account, your assistant gets these tools:</p>
         <ul>
-            <li><strong>Search Skipi</strong> &mdash; find vacancies and other public records on the Skipi board.</li>
-            <li><strong>Fetch</strong> &mdash; open one record from the search results in full.</li>
             <li><strong>My Skipi profile, documents and sea service</strong> &mdash; your rank, availability, nationality, visas, languages, preferred vessel types and expected salary; the list of your documents with validity dates and expiry status; your sea service history.</li>
+            <li><strong>Change my Skipi profile</strong> &mdash; only if you allowed changes when connecting: the assistant can set your availability date, English level and expected salary when you ask it to.</li>
+            <li><strong>Search Skipi</strong> &mdash; find vessels, companies, vacancies and other public records on the Skipi board.</li>
+            <li><strong>Fetch</strong> &mdash; open one record from the search results in full.</li>
             <li><strong>Connection status</strong> &mdash; how the connector is connected.</li>
         </ul>
-        <p>The connector cannot change anything in your account. It never returns document numbers, phone numbers, your address, next-of-kin details or the document files themselves.</p>
+        <p>Before anything is written, the assistant shows you the exact change in the chat and asks you to confirm it. Every change it has made is listed in your Skipi account under <strong>Done by the assistant</strong>, with a <strong>Put it back</strong> button. The connector changes nothing else in your account, deletes nothing, and never returns document numbers, phone numbers, your address, next-of-kin details or the document files themselves.</p>
+        <p>If you connected Skipi before this was added, your connection stays read-only until you connect it again.</p>
 
         <hr class="divider">
 
@@ -228,16 +230,18 @@
 
         <h2>Things to ask</h2>
         <ul>
-            <li>&ldquo;Which of my documents expire in the next six months?&rdquo;</li>
-            <li>&ldquo;Find vacancies on Skipi that match my rank and vessel type.&rdquo;</li>
-            <li>&ldquo;Summarise my sea service for a cover letter.&rdquo;</li>
+            <li>&ldquo;Skipi, are you on the line?&rdquo;</li>
+            <li>&ldquo;Which of my documents should I renew first?&rdquo;</li>
+            <li>&ldquo;Help me get ready for my next contract &mdash; what should I check?&rdquo;</li>
+            <li>&ldquo;Summarise my sea service for a CV or an interview.&rdquo;</li>
+            <li>&ldquo;Set my availability date to 15 January.&rdquo;</li>
         </ul>
 
         <hr class="divider">
 
         <h2>Your data and how to disconnect</h2>
         <p>When you press Allow, the data listed above is sent to the assistant service you chose (Anthropic for Claude, OpenAI for ChatGPT) each time the assistant uses a Skipi tool, and is handled by that service under its own terms. Skipi sends nothing until you connect, and only for your own account.</p>
-        <p>To disconnect, open your Skipi account at <a href="https://assistant.skipi.app/app/account">assistant.skipi.app</a> &rarr; <strong>Linked devices</strong> and revoke the entry marked &ldquo;AI assistant (read-only)&rdquo;, or remove the connector in your assistant. Access stops immediately. A connection that is not used for 90 days expires by itself.</p>
+        <p>To disconnect, open your Skipi account at <a href="https://assistant.skipi.app/app/account">assistant.skipi.app</a> &rarr; <strong>Linked devices</strong> and revoke the entry marked &ldquo;AI assistant&rdquo;, or remove the connector in your assistant. Access stops immediately. A connection that is not used for 90 days expires by itself.</p>
         <p>Details: <a href="/privacy.html">Privacy Policy</a>, section 11.</p>
 
         <hr class="divider">
