@@ -730,7 +730,7 @@ check("PAY10 terms.html и privacy.html: приоритетные рынки б�
 # которого подключает сам пользователь (страница /ai/) — дата политики
 # сдвинута; terms не менялись.
 LAST_UPDATED = {"terms.html": "Last updated: September 5, 2026",
-                "privacy.html": "Last updated: December 8, 2026"}
+                "privacy.html": "Last updated: December 10, 2026"}
 stale = [f for f, line in LAST_UPDATED.items() if line not in read(f)]
 check(f"PAY11 terms.html и privacy.html: строка даты обновлена "
       f"(«{LAST_UPDATED}»)", not stale, f"протухло: {stale}")
