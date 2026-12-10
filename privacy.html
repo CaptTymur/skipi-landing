@@ -50,19 +50,21 @@ director of SKIPI LTD; he is not the controller in a personal capacity.</p>
 <p>At this stage, Skipi is developed primarily for maritime users and companies in the main crew-supply regions outside the EEA. The current online services are not intentionally marketed as a public EU/UK recruitment or job-placement service.</p>
 <p>If data-protection laws such as GDPR or UK GDPR apply to a specific processing operation, we will handle applicable requests through the contact email above. Company-side users remain responsible for their own legal basis and compliance when they receive, store, or use seafarer data.</p>
 
-<h2>3. Local-First Principle</h2>
-<p>Skipi's core desktop features are local-first:</p>
+<h2>3. Where Your Data Is Kept</h2>
+<p>Skipi keeps your data in two places: on your device and in your Skipi account.</p>
 <ul>
-    <li>your vault, documents, CVs, contract evidence, and metadata are stored in a folder on your device;</li>
-    <li>core document management does not require a Skipi account;</li>
-    <li>we do not receive your local vault contents unless you explicitly use an online feature that sends data;</li>
-    <li>you control backups, deletion, and device security for local files.</li>
+    <li><strong>On your device.</strong> Your vault &mdash; profile, documents, CVs, contract evidence and metadata &mdash; is stored in a folder on your device, and the app works from it. You control device security and any copies of that folder you make yourself.</li>
+    <li><strong>In your Skipi account.</strong> When you sign in, the app asks for your consent to sync. With that consent SKIPI LTD transfers and stores your whole profile in your account, so that it opens in the browser and on every device you use and can be restored on a new one: personal and professional details, identity document details, next-of-kin contacts, salary expectations, photo, documents and scans, work history and attachments. This may include medical certificates and other information about your health, for which the app asks your explicit consent separately. Individual files cannot be excluded.</li>
+    <li>You cannot use Skipi with an account without this consent. The demo mode works without an account and sends nothing.</li>
+    <li>Files are encrypted on the server, but the server can decrypt them; metadata is stored in a database.</li>
+    <li>You can withdraw sync consent in your account using "Turn off on all devices": transfers stop and recovery history is deleted, while your current profile and documents used by other account features remain. Use "Delete account" to erase the data we hold. A pause on one device stops only that device.</li>
 </ul>
 
 <h2>4. Data We May Process</h2>
 <table>
     <tr><th>Feature</th><th>Data</th><th>Purpose</th></tr>
     <tr><td>Website / waitlist</td><td>Email address if you submit it; basic technical logs from hosting or form providers</td><td>Respond to requests, notify about launch, protect the site</td></tr>
+    <tr><td>Skipi account and sync</td><td>Account email and sign-in data; with your sync consent, your whole profile: personal and professional details, identity document details, next-of-kin contacts, salary expectations, photo, documents and scans, work history and attachments, which may include health information</td><td>Sign you in, keep your data the same in the browser and on all your devices, and restore it on a new device</td></tr>
     <tr><td>Auto-update</td><td>Version check requests handled by update hosting providers</td><td>Deliver signed application updates</td></tr>
     <tr><td>Job alerts / vacancy polling</td><td>Broad filters such as rank or vessel type if sent by the app; IP address visible at transport level; no seafarer account profile</td><td>Return public vacancies and protect the service</td></tr>
     <tr><td>Anonymous engagement counters</td><td>Vacancy ID plus an action such as apply-click or hide</td><td>Show aggregate employer-side interest without identifying a seafarer</td></tr>
@@ -80,10 +82,10 @@ director of SKIPI LTD; he is not the controller in a personal capacity.</p>
 <ul>
     <li>We do not sell personal data.</li>
     <li>We do not use third-party advertising trackers in the desktop app.</li>
-    <li>We do not build a permanent server-side seafarer profile database for matching.</li>
+    <li>We do not use the profile stored in your account to match or rank you for employers. An agency sees your data only when you respond to its job or allow it access.</li>
     <li>We do not perform server-side candidate ranking or hiring decisions.</li>
     <li>We do not read end-to-end encrypted message content.</li>
-    <li>We do not upload your local vault documents unless you explicitly initiate a feature that sends them.</li>
+    <li>We do not transfer your vault to your account without your sync consent, and we do not send your documents to anyone else unless you initiate a feature that sends them or allow an access.</li>
 </ul>
 
 <h2>6. Legal Bases Where Required</h2>
@@ -98,6 +100,7 @@ director of SKIPI LTD; he is not the controller in a personal capacity.</p>
 <h2>7. Retention</h2>
 <ul>
     <li><strong>Local vault data:</strong> stays on your device until you delete it.</li>
+    <li><strong>Data synced to your account:</strong> kept while your account exists and sync consent stands. Previous versions are deleted after 30 days. Backups older than 30 days are not used for restore; an expired backup is typically deleted by the provider within the next 24 hours, though the exact time is not guaranteed, and operators can access it until deletion. Deleting your account erases the data we hold.</li>
     <li><strong>Hosted attachments or package files:</strong> intended to be temporary and deleted after expiry or delivery window.</li>
     <li><strong>Vacancies:</strong> may remain active until expiry or closure, then may be retained for audit, abuse prevention, and company history.</li>
     <li><strong>Encrypted messages:</strong> retained while needed to provide the thread unless deleted or expired under product rules.</li>
@@ -122,7 +125,7 @@ director of SKIPI LTD; he is not the controller in a personal capacity.</p>
 <p>SKIPI LTD is registered in England and Wales. Day-to-day operation of Skipi and administrative access to its systems take place from Georgia, where the founder and director is based, and we use hosting, infrastructure, email, update, storage and other providers located in further countries. Your data may therefore be processed outside your country of residence, including outside the UK and the EEA. Where legally required, we will use appropriate safeguards for international transfers.</p>
 
 <h2>10. Security</h2>
-<p>We use technical and organizational measures appropriate to the product stage, including TLS for network transport, signed desktop updates, local-first storage, and end-to-end encryption for supported message content. No system is perfectly secure. Local vault security depends on your device, operating system account, vault folder permissions, and backups.</p>
+<p>We use technical and organizational measures appropriate to the product stage, including TLS for network transport, signed desktop updates, encryption of synced files on the server, and end-to-end encryption for supported message content. Synced files are encrypted at rest with keys held by the server, so the server can decrypt them. No system is perfectly secure. Local vault security depends on your device, operating system account, vault folder permissions, and backups.</p>
 
 <h2>11. AI and OCR Features</h2>
 <p>AI or OCR features are optional document-assistance tools. Local OCR or local model use may keep processing on your device. If you configure a cloud AI provider or API key, document content may be sent to that provider under its own terms. Skipi does not use your documents to train AI models unless you explicitly agree to a future feature that says so.</p>
