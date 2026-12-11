@@ -520,7 +520,7 @@
             <div>
                 <div class="eyebrow" id="eyebrow">Download center</div>
                 <h1 id="page-title">What would you like to download?</h1>
-                <p class="lead" id="page-lead">Desktop builds download straight away. The mobile app is on the App Store and Google Play.</p>
+                <p class="lead" id="page-lead">Desktop builds download straight away. The mobile app is on the App Store and Google Play. Skipi also works in the browser.</p>
             </div>
 
             <nav class="crumbs hidden" id="crumbs" aria-label="Step navigation"></nav>
@@ -717,7 +717,7 @@
     function renderChannels() {
         const product = products[state.product];
         const channels = availableChannels(product);
-        channelGrid.className = channels.length === 2 ? "choice-grid two" : "choice-grid";
+        channelGrid.className = "choice-grid";
         channelGrid.innerHTML = channels.map((key) => {
             const [label, symbol, description] = channelLabels[key];
             return `
@@ -730,7 +730,16 @@
                     <span class="meta">${key === "desktop" ? "Choose platform" : "Choose device"} →</span>
                 </button>
             `;
-        }).join("");
+        }).join("") + `
+                <a class="choice-card compact" data-channel="web" href="https://account.skipi.app/" style="text-decoration:none;">
+                    <span class="symbol">◎</span>
+                    <div>
+                        <h2>Web</h2>
+                        <p>Skipi in your browser. Nothing to install.</p>
+                    </div>
+                    <span class="meta">Open Skipi web →</span>
+                </a>
+            `;
     }
 
     function platformDescription(product, channel, key) {
@@ -1002,13 +1011,13 @@
         eyebrow.textContent = "Download center";
         if (!state.product) {
             title.textContent = "What would you like to download?";
-            lead.textContent = "Desktop builds download straight away. The mobile app is on the App Store and Google Play.";
+            lead.textContent = "Desktop builds download straight away. The mobile app is on the App Store and Google Play. Skipi also works in the browser.";
             return;
         }
         if (!state.channel) {
             title.textContent = product.label;
             lead.textContent = hasStoreRelease(product)
-                ? `${product.title}. The desktop build can be downloaded straight away; the mobile version is on Google Play and the App Store.`
+                ? `${product.title}. The desktop build can be downloaded straight away; the mobile version is on Google Play and the App Store; Skipi also works in the browser.`
                 : `${product.title}. The desktop build can be downloaded straight away; the mobile version is provided through a testing program.`;
             return;
         }
