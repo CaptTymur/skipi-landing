@@ -1007,6 +1007,9 @@ check("DL5 downloads: только приложение Skipi — On Board и sk
       bool(dl) and "onboard" not in dl.lower() and "on board" not in dl.lower())
 
 dl_stub = read("download.html")
+check("DL6 downloads: рядом с Desktop и Mobile есть вход в веб-версию (дело 717, 11.12.2026)",
+      'data-channel="web" href="https://account.skipi.app/"' in dl and "Open Skipi web" in dl
+      and "Skipi also works in the browser." in dl)
 check("DL3 download.html: англоязычная заглушка-переход на /downloads "
       "(meta refresh + canonical + видимая ссылка, lang=\"en\")",
       bool(dl_stub)
