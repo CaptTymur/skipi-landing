@@ -183,12 +183,15 @@
 
         <h2 id="computer">On a computer</h2>
         <p>The computer version works with your <strong>Skipi account</strong>. Sign in once in the app: the licence and your credits belong to the account. Until you have a licence, everything can be tried on the demonstration ship.</p>
+        <p><strong>14.99 USD plus tax</strong>, paid once, with 30 credits included. In some countries a local price applies; the checkout shows the exact amount before you pay.</p>
         <p class="buy"><a class="btn btn-primary" href="https://api.skipi.app/draft-survey/v1/buy?item=licence">Buy Skipi Draft Survey for computer <span class="arrow">&rarr;</span></a></p>
-        <p>You sign in or create a Skipi account first, so the purchase lands on it. The payment is taken by Paddle.com, our merchant of record, which also sends the receipt.</p>
+        <p id="buyer" hidden></p>
+        <p>You sign in or create a Skipi account first, so the purchase lands on it. The payment is taken by Paddle.com, our merchant of record, which also sends the receipt. 14 days, full refund, no questions asked: see <a href="/refunds/">Refunds and cancellation</a>.</p>
         <hr class="divider">
 
         <h2>Credits</h2>
         <p>Reading one photographed page of a table costs one credit. 30 credits come with the app, and more are sold in packs of 50. Typing a table by hand and ships from the Skipi database cost nothing.</p>
+        <p>On the computer a pack of 50 credits costs <strong>14.99 USD plus tax</strong>: buy it from the app or <a href="https://api.skipi.app/draft-survey/v1/buy?item=pages">here</a>. On iPhone, iPad and Android packs are bought in the app.</p>
         <hr class="divider">
 
         <h2>Help and privacy</h2>
@@ -202,6 +205,9 @@
             <nav aria-label="Footer">
                 <a href="/story/">What is Skipi</a>
                 <a href="/downloads">Downloads</a>
+                <a href="/terms.html">Terms of Service</a>
+                <a href="/privacy.html">Privacy</a>
+                <a href="/refunds/">Refunds</a>
             </nav>
         </div>
         <div class="foot-bottom">
@@ -214,5 +220,38 @@
         </div>
     </div>
 </footer>
+<script>
+/* Buying on the computer (skipi-draft-survey task 027). «Buy» goes to api.skipi.app/draft-survey/v1/buy, which signs the
+   buyer in with the Skipi account and sends the browser back here with #buy=…&price=…&account=…&email=… . Paddle's
+   checkout opens on this page (Paddle approves checkout domains one by one; skipi.app is approved). The account goes in
+   customData, so the licence or the credits land on it. Without that fragment nothing is loaded from Paddle. */
+(function () {
+    var PADDLE_TOKEN = "live_099d19b103c607175fc7c1b52f1", PADDLE_SANDBOX = false;   // client-side token: made to be public
+    var DONE = "https://api.skipi.app/draft-survey/v1/bought?item=";
+    var q = new URLSearchParams(location.hash.slice(1));
+    var item = q.get("buy") || "", price = q.get("price") || "", account = q.get("account") || "", email = q.get("email") || "";
+    if (!/^(licence|pages)$/.test(item) || !/^pri_[a-z0-9]{26}$/.test(price) || !/^[A-Za-z0-9_.:-]{1,80}$/.test(account)) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    document.getElementById("computer").scrollIntoView();
+    if (email) {
+        var who = document.getElementById("buyer");
+        who.textContent = "Skipi account: " + email + ". Another account? Sign out at account.skipi.app and press Buy again.";
+        who.hidden = false;
+    }
+    var s = document.createElement("script");
+    s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    s.onload = function () {
+        if (PADDLE_SANDBOX) Paddle.Environment.set("sandbox");
+        Paddle.Initialize({ token: PADDLE_TOKEN, eventCallback: function (e) {
+            if (e.name === "checkout.completed") setTimeout(function () { location.href = DONE + item; }, 1500);
+        } });
+        var open = { items: [{ priceId: price, quantity: 1 }], customData: { account: account, item: item },
+                     settings: { displayMode: "overlay", theme: "light" } };
+        if (email) open.customer = { email: email };
+        Paddle.Checkout.open(open);
+    };
+    document.head.appendChild(s);
+})();
+</script>
 </body>
 </html>
