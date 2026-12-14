@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skipi Draft Survey — draft survey for chief officers and surveyors</title>
+    <meta name="description" content="Initial and final draft survey by the UNECE method with the ship's own tables and a PDF report, on iPhone, iPad, Android, Windows, macOS and Linux.">
+    <meta name="author" content="Skipi">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Skipi Draft Survey">
+    <meta property="og:description" content="Draft survey by the UNECE method: the ship's own tables, ballast from soundings, a PDF report to sign.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://skipi.app/draft-survey/">
+    <meta property="og:site_name" content="Skipi">
+    <meta property="og:image" content="https://skipi.app/assets/draft-survey/iphone-report.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Skipi Draft Survey">
+    <meta name="twitter:description" content="Draft survey by the UNECE method: the ship's own tables, ballast from soundings, a PDF report to sign.">
+    <meta name="twitter:image" content="https://skipi.app/assets/draft-survey/iphone-report.jpg">
+
+    <link rel="canonical" href="https://skipi.app/draft-survey/">
+    <link rel="alternate" hreflang="en" href="https://skipi.app/draft-survey/">
+    <link rel="alternate" hreflang="x-default" href="https://skipi.app/draft-survey/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ink:       #0a1f33;
+            --ink-soft:  #2a3f55;
+            --body:      #475569;
+            --muted:     #7f8da0;
+            --accent:    #007a86;
+            --accent-dk: #005e68;
+            --bg:        #ffffff;
+            --bg-soft:   #f6f8fa;
+            --bg-deep:   #edf1f5;
+            --border:    #e3e8ee;
+        }
+        html { scroll-behavior: smooth; color-scheme: light; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--body); background: var(--bg);
+            line-height: 1.6; font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { color: var(--accent-dk); }
+        .container { width: min(880px, 100% - 2.5rem); margin: 0 auto; }
+
+        header.site {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: saturate(160%) blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav { display: flex; align-items: center; justify-content: space-between; padding: 0.95rem 0; }
+        .brand { font-weight: 800; font-size: 1.25rem; color: var(--ink); letter-spacing: -0.01em; }
+        .brand .dot { color: var(--accent); }
+        .nav-cta { display: flex; align-items: center; gap: 0.75rem; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.6rem 1.1rem; border-radius: 6px;
+            font-weight: 600; font-size: 0.92rem;
+            transition: background 0.15s, color 0.15s;
+            border: 1px solid transparent; white-space: nowrap;
+            cursor: pointer; font-family: inherit;
+        }
+        .btn-primary { background: var(--ink); color: #fff; }
+        .btn-primary:hover { background: var(--accent); color: #fff; }
+        .btn-ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+        .btn-ghost:hover { background: var(--bg-soft); color: var(--ink); }
+        .btn .arrow { transition: transform 0.15s; }
+        .btn:hover .arrow { transform: translateX(2px); }
+
+        section.hero { padding: 4.5rem 0 2.5rem; }
+        .hero .kicker {
+            display: inline-block; font-size: 0.82rem; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 800;
+            color: var(--ink); letter-spacing: -0.02em; line-height: 1.1;
+            margin-bottom: 1.1rem;
+        }
+        .hero .thesis-line {
+            font-size: clamp(1.1rem, 2.4vw, 1.35rem); font-style: italic;
+            color: var(--ink-soft); max-width: 720px;
+        }
+
+        section.copy { padding: 1.4rem 0; }
+        .copy h2 {
+            font-size: 1.45rem; font-weight: 800; color: var(--ink);
+            letter-spacing: -0.01em; margin-bottom: 0.7rem;
+        }
+        .copy p { font-size: 1.02rem; color: var(--body); margin-bottom: 0.9rem; }
+        .copy p strong { color: var(--ink); }
+        .copy p:last-child { margin-bottom: 0; }
+
+        .divider { border: none; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+
+        @media (max-width: 620px) {
+            .foot-inner { flex-direction: column; align-items: flex-start; }
+        }
+
+        footer.site { background: #061a2c; color: rgba(255,255,255,0.65); padding: 2.5rem 0 1.8rem; }
+        .foot-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        .foot-inner .brand { color: #fff; }
+        .foot-inner nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+        .foot-inner a { color: rgba(255,255,255,0.65); }
+        .foot-inner a:hover { color: #fff; }
+        .foot-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.4rem; margin-top: 1.8rem; font-size: 0.82rem; color: rgba(255,255,255,0.45); text-align: center; }
+        .foot-legal { line-height: 1.6; }
+        .foot-bottom a { color: rgba(255,255,255,0.6); }
+        .foot-bottom a:hover { color: #fff; }
+        .foot-note { display: block; margin-top: 0.85rem; }
+
+        .shots { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: 1.2rem 0 0.4rem; }
+        .shots img { width: 220px; height: auto; border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(10,31,51,0.08); }
+        .get { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+        .get a.card { display: block; padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft); color: var(--ink); }
+        .get a.card:hover { border-color: var(--accent); background: #fff; }
+        .get a.card b { display: block; font-size: 1.02rem; }
+        .get a.card span { font-size: 0.88rem; color: var(--muted); }
+        .copy ul { margin: 0 0 0.9rem 1.2rem; }
+        .copy li { margin-bottom: 0.45rem; }
+        .buy { margin-top: 1rem; }
+        .appicon { display: block; width: 72px; height: 72px; border-radius: 16px; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+<header class="site">
+    <div class="container nav">
+        <a href="/" class="brand">Skipi<span class="dot">.</span></a>
+        <div class="nav-cta">
+            <a href="#get" class="btn btn-ghost">Get the app</a>
+            <a href="#computer" class="btn btn-primary">Buy for computer</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <img class="appicon" src="/assets/draft-survey/icon-192.png" alt="Skipi Draft Survey icon" width="72" height="72">
+        <span class="kicker">Skipi Draft Survey</span>
+        <h1>Draft survey for chief officers and surveyors</h1>
+        <p class="thesis-line">Initial and final survey by the UNECE method, with the ship's own tables and a PDF report to sign &mdash; on iPhone, iPad, Android and the computer.</p>
+        <div class="shots">
+            <img src="/assets/draft-survey/iphone-ship.jpg" alt="Choosing the ship by IMO number" width="220" height="478">
+            <img src="/assets/draft-survey/iphone-report.jpg" alt="The survey report" width="220" height="478">
+        </div>
+    </div>
+</section>
+
+<section class="copy">
+    <div class="container">
+        <h2>What it does</h2>
+        <ul>
+            <li><strong>From draft marks to cargo.</strong> Six drafts at each survey, corrected to the perpendiculars, mean of means, displacement from the hydrostatic table, first and second trim corrections, density, deductibles &mdash; then the cargo loaded or discharged.</li>
+            <li><strong>The ship's own tables.</strong> More than 5,300 ships can be found by IMO number in the Skipi database. A ship that is not there, or has no ballast tables yet, is added by photographing the pages of her booklet once: the app reads them, you check them, and they are kept for the next survey.</li>
+            <li><strong>Ballast from soundings.</strong> Each tank's sounding table is photographed once; at the survey you enter the sounding and the density of the water in every tank.</li>
+            <li><strong>Find discrepancy.</strong> Photograph the other party's calculation and see, figure by figure, where the two calculations part.</li>
+            <li><strong>Report.</strong> A PDF with the initial and final survey side by side, the ballast tanks and the signature lines.</li>
+        </ul>
+        <hr class="divider">
+
+        <h2 id="get">Get the app</h2>
+        <div class="get">
+            <a class="card" href="https://apps.apple.com/app/id6839104256"><b>iPhone and iPad</b><span>App Store</span></a>
+            <a class="card" href="https://play.google.com/store/apps/details?id=app.skipi.draftsurvey"><b>Android</b><span>Google Play</span></a>
+            <a class="card" href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey-setup.exe"><b>Windows</b><span>Installer for Windows 10 and 11</span></a>
+            <a class="card" href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey.dmg"><b>macOS</b><span>Disk image, signed and notarised by Apple</span></a>
+            <a class="card" href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey.AppImage"><b>Linux</b><span>AppImage</span></a>
+            <a class="card" href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey.deb"><b>Debian and Ubuntu</b><span>.deb package</span></a>
+        </div>
+        <hr class="divider">
+
+        <h2 id="computer">On a computer</h2>
+        <p>The computer version works with your <strong>Skipi account</strong>. Sign in once in the app: the licence and your credits belong to the account. Until you have a licence, everything can be tried on the demonstration ship.</p>
+        <p><strong>14.99 USD plus tax</strong>, paid once, with 30 credits included. In some countries a local price applies; the checkout shows the exact amount before you pay.</p>
+        <p class="buy"><a class="btn btn-primary" href="https://api.skipi.app/draft-survey/v1/buy?item=licence">Buy Skipi Draft Survey for computer <span class="arrow">&rarr;</span></a></p>
+        <p id="buyer" hidden></p>
+        <p>You sign in or create a Skipi account first, so the purchase lands on it. The payment is taken by Paddle.com, our merchant of record, which also sends the receipt. 14 days, full refund, no questions asked: see <a href="/refunds/">Refunds and cancellation</a>.</p>
+        <hr class="divider">
+
+        <h2>Credits</h2>
+        <p>Reading one photographed page of a table costs one credit. 30 credits come with the app, and more are sold in packs of 50. Typing a table by hand and ships from the Skipi database cost nothing.</p>
+        <p>On the computer a pack of 50 credits costs <strong>14.99 USD plus tax</strong>: buy it from the app or <a href="https://api.skipi.app/draft-survey/v1/buy?item=pages">here</a>. On iPhone, iPad and Android packs are bought in the app.</p>
+        <hr class="divider">
+
+        <h2>Help and privacy</h2>
+        <p>Write to <a href="mailto:info@skipi.app">info@skipi.app</a> and say which device you use. How the app handles your data is set out in the <a href="https://api.skipi.app/draft-survey/privacy">Skipi Draft Survey privacy policy</a>.</p>
+    </div>
+</section>
+<footer class="site">
+    <div class="container">
+        <div class="foot-inner">
+            <a href="/" class="brand">Skipi<span class="dot">.</span></a>
+            <nav aria-label="Footer">
+                <a href="/story/">What is Skipi</a>
+                <a href="/downloads">Downloads</a>
+                <a href="/terms.html">Terms of Service</a>
+                <a href="/privacy.html">Privacy</a>
+                <a href="/refunds/">Refunds</a>
+            </nav>
+        </div>
+        <div class="foot-bottom">
+            <p class="foot-legal">
+                SKIPI LTD &middot; Registered in England and Wales &middot; Company No. 17433479<br>
+                Registered office: Office 20748, 182-184 High Street North, East Ham, London, United Kingdom, E6 2JA<br>
+                Tymur Rudov &mdash; Founder &amp; Director &middot; <a href="mailto:info@skipi.app">info@skipi.app</a> &middot; <a href="tel:+442034320682">+44 20 3432 0682</a>
+            </p>
+            <span class="foot-note">Skipi Draft Survey &mdash; draft survey by the UNECE method, by Skipi.</span>
+        </div>
+    </div>
+</footer>
+<script>
+/* Buying on the computer (skipi-draft-survey task 027). «Buy» goes to api.skipi.app/draft-survey/v1/buy, which signs the
+   buyer in with the Skipi account and sends the browser back here with #buy=…&price=…&account=…&email=… . Paddle's
+   checkout opens on this page (Paddle approves checkout domains one by one; skipi.app is approved). The account goes in
+   customData, so the licence or the credits land on it. Without that fragment nothing is loaded from Paddle. */
+(function () {
+    var PADDLE_TOKEN = "live_099d19b103c607175fc7c1b52f1", PADDLE_SANDBOX = false;   // client-side token: made to be public
+    var DONE = "https://api.skipi.app/draft-survey/v1/bought?item=";
+    var q = new URLSearchParams(location.hash.slice(1));
+    var item = q.get("buy") || "", price = q.get("price") || "", account = q.get("account") || "", email = q.get("email") || "";
+    if (!/^(licence|pages)$/.test(item) || !/^pri_[a-z0-9]{26}$/.test(price) || !/^[A-Za-z0-9_.:-]{1,80}$/.test(account)) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    document.getElementById("computer").scrollIntoView();
+    if (email) {
+        var who = document.getElementById("buyer");
+        who.textContent = "Skipi account: " + email + ". Another account? Sign out at account.skipi.app and press Buy again.";
+        who.hidden = false;
+    }
+    var s = document.createElement("script");
+    s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    s.onload = function () {
+        if (PADDLE_SANDBOX) Paddle.Environment.set("sandbox");
+        Paddle.Initialize({ token: PADDLE_TOKEN, eventCallback: function (e) {
+            if (e.name === "checkout.completed") setTimeout(function () { location.href = DONE + item; }, 1500);
+        } });
+        var open = { items: [{ priceId: price, quantity: 1 }], customData: { account: account, item: item },
+                     settings: { displayMode: "overlay", theme: "light" } };
+        if (email) open.customer = { email: email };
+        Paddle.Checkout.open(open);
+    };
+    document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
