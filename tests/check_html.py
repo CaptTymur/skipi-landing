@@ -1367,6 +1367,10 @@ for slug in ("seafarer", "crewing", "chartering"):
           and f'href="https://account.skipi.app/login?profile={slug}"' in finale
           and html.count(f'href="https://account.skipi.app/login?profile={slug}"') == 2
           and html.count('class="scene"') == 5)
+# BZ1 (owner 14.12.2026, дело 782, tasks/108): со страницы «Фрахтования» — явный переход на живой «Базар» без входа.
+check("BZ1 chartering/index.html: первая сцена ведёт на витрину account.skipi.app/bazar/",
+      '<a class="ghost reveal" href="https://account.skipi.app/bazar/">See the live Bazar'
+      in read("chartering/index.html").split('id="cargo"', 1)[0])
 check("R4 главная: кнопка входа ведёт на account.skipi.app",
       '<a class="ghost" href="https://account.skipi.app/">Log in</a>'
       in read("index.html"))

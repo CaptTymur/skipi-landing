@@ -306,7 +306,8 @@ footer.legal-foot {
     margin: 1.1rem auto 0;
 }
 
-.scene .cta, .scene .quiet { margin-top: 2.3rem; }
+.scene .cta, .scene .quiet, .scene .ghost { margin-top: 2.3rem; }
+.scene .ghost { gap: 0.55em; }
 .cta.cta-big { font-size: 1.12rem; padding: 1.05em 2em; }
 
 .hint {
