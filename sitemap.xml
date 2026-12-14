@@ -82,4 +82,9 @@
     </url>
     <url><loc>https://skipi.app/research/</loc></url>
     <url><loc>https://skipi.app/research/vessel-roll/</loc></url>
+    <url>
+        <loc>https://skipi.app/draft-survey/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <priority>0.7</priority>
+    </url>
 </urlset>
