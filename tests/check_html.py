@@ -1371,6 +1371,10 @@ for slug in ("seafarer", "crewing", "chartering"):
 check("BZ1 chartering/index.html: первая сцена ведёт на витрину account.skipi.app/bazar/",
       '<a class="ghost reveal" href="https://account.skipi.app/bazar/">See the live Bazar'
       in read("chartering/index.html").split('id="cargo"', 1)[0])
+# JB1 (owner 14.12.2026, дело 783, tasks/112): со страницы «Крюинга» — переход на витрину вакансий без входа.
+check("JB1 crewing/index.html: первая сцена ведёт на витрину вакансий account.skipi.app/jobs/",
+      '<a class="ghost reveal" href="https://account.skipi.app/jobs/">See live vacancies'
+      in read("crewing/index.html").split('id="vacancies"', 1)[0])
 check("R4 главная: кнопка входа ведёт на account.skipi.app",
       '<a class="ghost" href="https://account.skipi.app/">Log in</a>'
       in read("index.html"))
