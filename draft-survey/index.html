@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Skipi Draft Survey — draft survey for chief officers and surveyors</title>
-    <meta name="description" content="Initial and final draft survey by the UNECE method with the ship's own tables and a PDF report, on iPhone, iPad, Android, Windows, macOS and Linux.">
+    <meta name="description" content="Initial and final draft survey by the UNECE method with the ship's own tables and a PDF report, on iPhone, iPad, Android, Windows, macOS, Linux and in the browser.">
     <meta name="author" content="Skipi">
     <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="index, follow">
@@ -90,6 +90,7 @@
         .cta svg { width: 1.15em; height: 1.15em; flex: none; }
         .note { margin-top: 0.8rem; font-size: 0.95rem; }
         .hint { margin-top: 0.15rem; font-size: 0.88rem; color: var(--muted); }
+        .web { margin-top: 0.6rem; font-size: 0.95rem; }
         .price-line { margin-top: 0.9rem; font-size: 0.95rem; }
         .also {
             display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem;
@@ -163,6 +164,7 @@
             <a id="dl" class="cta" href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey-setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download for Windows</span></a>
             <p id="dl-note" class="note">Free &middot; Windows 10 and 11 &middot; try it on a demo ship</p>
             <p id="dl-win" class="hint">If Windows says it protected your PC: More info &rarr; Run anyway. A signed Windows installer is coming soon.</p>
+            <p id="dl-web" class="web">Or <a href="https://api.skipi.app/draft-survey/app/">open it in the browser</a>, nothing to install.</p>
             <p id="dl-price" class="price-line">Full version <b>14.99 USD</b> plus tax, paid once &mdash; <a href="#computer">buy here</a> or later in the app.</p>
 
             <p class="also"><span>Also for</span>
@@ -187,7 +189,7 @@
     <div class="wrap">
         <div class="card">
             <div>
-                <h2>Full version for the computer</h2>
+                <h2>Full version for the computer and the browser</h2>
                 <p class="price"><b>14.99 USD</b> plus tax, paid once</p>
                 <p class="incl">30 credits included</p>
                     <p class="local">Some countries have a local price; you see it before paying.</p>
@@ -240,6 +242,7 @@
     document.getElementById("dl-note").textContent = alt.getAttribute("data-note");
     document.getElementById("dl-win").hidden = true;
     document.getElementById("dl-price").hidden = os === "ios" || os === "android";
+    document.getElementById("dl-web").hidden = os === "ios" || os === "android";   // phones: the store apps
     document.querySelector('.also a[data-os="win"]').hidden = false;
     alt.hidden = true;
 })();
