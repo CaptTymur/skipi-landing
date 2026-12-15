@@ -1534,6 +1534,13 @@ check("SI1 вошедшему не предлагают Log in: скрипт н�
       and "innerHTML" not in _si_js
       and ".signed-in-gone { display: none !important; }" in read("assets/journey.css"))
 
+# FT1 (дело 777, 14.12.2026: на iPhone ссылки футера накладывались на «What is Skipi»): на телефоне — портрет и
+# ландшафт — футер стоит обычным блоком после содержимого, не поверх экрана; на компьютере остаётся внизу экрана.
+_jc = read("assets/journey.css")
+check("FT1 journey.css: на узком и низком экране футер не закреплён поверх содержимого",
+      "@media (max-width: 520px), (max-height: 560px) {\n    .whisper {\n        position: static;" in _jc
+      and ".entry { padding-bottom: 13rem; }" not in _jc)
+
 passed = sum(1 for _, ok in results if ok)
 total = len(results)
 print(f"\n{passed}/{total} checks passed")
