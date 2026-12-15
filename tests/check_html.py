@@ -533,18 +533,12 @@ check("I7 sitemap: ни неанглийских адресов, ни /en/-дв�
 # что продавец — SKIPI LTD. Перед подачей в Paddle канал снят целиком
 # (BACKLOG №198, DECISIONS (234)), а SUP2/SUP3 ИНВЕРТИРОВАНЫ: сторож
 # страницы сохранён, но теперь он сторожит отсутствие, а не наличие.
-PAYPAL_DONATE = (
-    "https://www.paypal.com/donate/?business=tymur.rudov%40icloud.com"
-    "&no_recurring=0&item_name=Support+Skipi+AI+assistant"
-    "&currency_code=USD"
-)
 PATREON = "https://patreon.com/Capt_Tymur"
 support = read("support/index.html")
 check("SUP1 support/index.html существует", bool(support))
 check("SUP2 PayPal-донат снят: ни donate-URL, ни paypal.me, ни слова "
       "paypal на странице поддержки (инвертирован 05.09)",
-      bool(support) and PAYPAL_DONATE not in support
-      and "paypal" not in support.lower())
+      bool(support) and "paypal" not in support.lower())   # донат-ссылка содержала личный адрес — сторожим слово целиком
 check("SUP3 Patreon снят: ни ссылки, ни упоминания "
       "(инвертирован 05.09)",
       bool(support) and PATREON not in support
