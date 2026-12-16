@@ -1539,6 +1539,35 @@ check("FT1 journey.css: на узком и низком экране футер 
       "@media (max-width: 520px), (max-height: 560px) {\n    .whisper {\n        position: static;" in _jc
       and ".entry { padding-bottom: 13rem; }" not in _jc)
 
+# PC (owner 15.12.2026, дело 799): «зашёл на сайт, и ничто не привело меня к Draft Survey для компьютера. Помимо основного
+# Skipi на сайте нужен каталог приложений и других продуктов, которые мы выпускаем отдельно». Путь гостя:
+# главная → «Products» → Draft Survey → загрузчик своей системы или «открыть в браузере».
+for _loc in ("index.html", "en/index.html"):
+    check(f"PC1 {_loc}: на входе видна ссылка «Products» → /products/",
+          '<a class="ghost" href="/products/">Products</a>' in main_of(read(_loc)))
+_pc = read("products/index.html") if (ROOT / "products/index.html").exists() else ""
+check("PC2 /products/: каталог отдельно выпускаемых продуктов — Draft Survey ведёт на свою страницу и в браузер",
+      bool(_pc) and '<link rel="canonical" href="https://skipi.app/products/">' in _pc
+      and 'href="/draft-survey/"' in _pc and 'href="https://api.skipi.app/draft-survey/app/"' in _pc
+      and "Skipi Draft Survey" in _pc and "<script" not in _pc.split("</head>", 1)[-1])
+check("PC3 /products/: у каждого продукта названы системы, для которых он действительно выпущен",
+      all(x in _pc for x in ("Windows", "macOS", "Linux", "In the browser", "iPhone and iPad", "Android"))
+      and "Skipi Bunker Survey" in _pc and 'href="https://apps.apple.com/app/id6839098257"' in _pc
+      and 'href="https://play.google.com/store/apps/details?id=app.skipi.bunkersurvey"' in _pc
+      and "No computer version yet" in _pc)
+check("PC4 /products/: основной Skipi стоит отдельно и ведёт на /downloads; страница в sitemap",
+      'href="/downloads"' in _pc and "<loc>https://skipi.app/products/</loc>" in read("sitemap.xml"))
+_ds = read("draft-survey/index.html")
+_ds_hero = _ds.split('<section class="hero">', 1)[-1].split("</section>", 1)[0]
+check("PC5 /draft-survey/: без скрипта и для неизвестной системы — явный выбор, Windows не подставляется",
+      '<a id="dl" class="cta" href="#systems" hidden>' in _ds_hero
+      and '<span id="also-lead">Choose your system</span>' in _ds_hero
+      and not re.search(r'<a data-os="win"[^>]*\shidden', _ds_hero)
+      and all(f'data-os="{o}" data-label=' in _ds_hero for o in ("win", "mac", "linux", "ios", "android")))
+check("PC6 /draft-survey/: неподписанный установщик Windows — предупреждение и веб-версия, без совета обойти защиту",
+      "Run anyway" not in _ds and "not signed yet" in _ds_hero
+      and 'href="https://api.skipi.app/draft-survey/app/">open it in the browser</a>' in _ds_hero)
+
 passed = sum(1 for _, ok in results if ok)
 total = len(results)
 print(f"\n{passed}/{total} checks passed")

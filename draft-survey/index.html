@@ -161,14 +161,14 @@
                 <li>PDF report to sign</li>
             </ul>
 
-            <a id="dl" class="cta" href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey-setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download for Windows</span></a>
-            <p id="dl-note" class="note">Free &middot; Windows 10 and 11 &middot; try it on a demo ship</p>
-            <p id="dl-win" class="hint">If Windows says it protected your PC: More info &rarr; Run anyway. A signed Windows installer is coming soon.</p>
+            <a id="dl" class="cta" href="#systems" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Choose your system</span></a>
+            <p id="dl-note" class="note">Free &middot; try it on a demo ship</p>
+            <p id="dl-win" class="hint">Windows: the installer is not signed yet, so Windows may warn you about it. A signed installer is coming soon &mdash; until then the browser version needs no install.</p>
             <p id="dl-web" class="web">Or <a href="https://api.skipi.app/draft-survey/app/">open it in the browser</a>, nothing to install.</p>
             <p id="dl-price" class="price-line">Full version <b>14.99 USD</b> plus tax, paid once &mdash; <a href="#computer">buy here</a> or later in the app.</p>
 
-            <p class="also"><span>Also for</span>
-                <a data-os="win" href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey-setup.exe" title="Windows 10 and 11. If Windows says it protected your PC: More info, then Run anyway. A signed installer is coming soon." hidden>Windows</a>
+            <p class="also" id="systems"><span id="also-lead">Choose your system</span>
+                <a data-os="win" data-label="Download for Windows" data-note="Free &middot; Windows 10 and 11 &middot; try it on a demo ship" href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey-setup.exe" title="Windows 10 and 11. The installer is not signed yet.">Windows</a>
                 <a data-os="mac" data-label="Download for macOS" data-note="Free &middot; signed and notarised by Apple &middot; try it on a demo ship" href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey.dmg">macOS</a>
                 <a data-os="linux" data-label="Download for Linux" data-note="Free &middot; AppImage &middot; try it on a demo ship" href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey.AppImage">Linux AppImage</a>
                 <a href="https://api.skipi.app/draft-survey/download/Skipi-Draft-Survey.deb">Linux .deb</a>
@@ -227,23 +227,25 @@
     </div>
 </footer>
 <script>
-/* The big button offers the download for the visitor's own system; without this script it stays on Windows. */
+/* The big button offers the download for the visitor's own system. Without this script, and for a system it does not
+   know, there is no big button: the visitor chooses from the list (case 799 — Windows is never assumed). */
 (function () {
     var ua = navigator.userAgent, os = "";
     if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) os = "ios";
     else if (/Android/.test(ua)) os = "android";
     else if (/Macintosh/.test(ua)) os = "mac";
     else if (/Linux/.test(ua) && !/CrOS/.test(ua)) os = "linux";
+    else if (/Windows NT/.test(ua)) os = "win";
     var alt = os && document.querySelector('.also a[data-os="' + os + '"]');
     if (!alt) return;
     var dl = document.getElementById("dl");
-    dl.href = alt.href;
+    dl.href = alt.href; dl.hidden = false;
+    document.getElementById("also-lead").textContent = "Also for";
     dl.querySelector("span").textContent = alt.getAttribute("data-label");
     document.getElementById("dl-note").textContent = alt.getAttribute("data-note");
-    document.getElementById("dl-win").hidden = true;
+    document.getElementById("dl-win").hidden = os !== "win";
     document.getElementById("dl-price").hidden = os === "ios" || os === "android";
     document.getElementById("dl-web").hidden = os === "ios" || os === "android";   // phones: the store apps
-    document.querySelector('.also a[data-os="win"]').hidden = false;
     alt.hidden = true;
 })();
 </script>
