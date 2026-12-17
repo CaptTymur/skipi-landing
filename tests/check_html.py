@@ -625,17 +625,20 @@ refunds_text = strip_text(refunds)
 # биллинге, раздел «Who you buy from» держит прописную; уронить любую —
 # красный. «free tier» — обещание бесплатного уровня с дневным лимитом
 # (владелец: платный = без лимита).
-PRICING_MUST = ("$11.45 per month", "Skipi Seafarer", "Premium",
-                "Skipi Crewing", "Skipi Broker",
-                "14-day free trial", "merchant of record",
-                "Merchant of Record", "Paddle", "Cancel anytime",
-                "free tier")
+# 17.12.2026 (дело 612, слово владельца «612 · цены — 1»): боевой каталог Paddle — Crewing и Chartering по USD 19.99
+# в месяц, налог СВЕРХУ (tax_mode external); платной подписки ассистента в продаже нет; «Broker» называется Chartering.
+PRICING_MUST = ("USD 19.99 per month", "Skipi Seafarer",
+                "Skipi Crewing", "Skipi Chartering",
+                "14-day trial", "merchant of record",
+                "Merchant of Record", "Paddle", "Cancel anytime")
+PRICING_GONE = ("11.45", "Broker", "Premium", "tax included")
 missing = [t for t in PRICING_MUST if t not in pricing_text]
-check("PAY2 /pricing/ (видимый текст): $11.45 per month, три имени SKU как "
-      "в каталоге Paddle (Seafarer/Premium, Crewing, Broker), триал, "
-      "merchant of record (обе формы), Paddle, Cancel anytime, free tier "
-      f"{PRICING_MUST}",
-      bool(pricing) and not missing, f"нет: {missing}")
+stale = [t for t in PRICING_GONE if t in pricing]
+check("PAY2 /pricing/ (видимый текст): USD 19.99 per month, имена как в "
+      "каталоге Paddle (Seafarer, Crewing, Chartering), триал, merchant of "
+      f"record (обе формы), Paddle, Cancel anytime {PRICING_MUST}; прежних "
+      f"цены и названий нет в полном html {PRICING_GONE}",
+      bool(pricing) and not missing and not stale, f"нет: {missing}; осталось: {stale}")
 
 REFUNDS_MUST = ("14 days", "full refund", "Paddle", "info@skipi.app")
 missing = [t for t in REFUNDS_MUST if t not in refunds_text]
@@ -670,12 +673,12 @@ check("PAY5 /pricing/ и /refunds/: обе в sitemap.xml и обе слинко
 invest = read("invest/index.html")
 # 06.09: цена дробная ($11.45) — регэксп читает и копейки, иначе «$11.45»
 # схлопывалось бы в «11» и пин прошёл бы при любой копеечной подмене.
-PRICE = "11.45"
-PRICE_RE = re.compile(r"(?:Broker|Crewing)[^.<]{0,80}?\$(\d+(?:\.\d+)?)")
+PRICE = "19.99"
+PRICE_RE = re.compile(r"(?:Chartering|Crewing)[^.<]{0,80}?(?:\$|USD\s)(\d+(?:\.\d+)?)")
 pricing_prices = set(PRICE_RE.findall(pricing))
 invest_prices = set(PRICE_RE.findall(invest))
-check("PAY6 цена Broker/Crewing на /pricing/ и в /invest/ совпадает "
-      f"(обе ${PRICE}; факт pricing={sorted(pricing_prices)} "
+check("PAY6 цена Chartering/Crewing на /pricing/ и в /invest/ совпадает "
+      f"(обе USD {PRICE}; факт pricing={sorted(pricing_prices)} "
       f"invest={sorted(invest_prices)})",
       pricing_prices == {PRICE} and invest_prices == {PRICE})
 
@@ -723,7 +726,7 @@ check("PAY10 terms.html и privacy.html: приоритетные рынки б�
 # 24.11.2026: в privacy §8/§11 добавлена передача данных ИИ-ассистенту,
 # которого подключает сам пользователь (страница /ai/) — дата политики
 # сдвинута; terms не менялись.
-LAST_UPDATED = {"terms.html": "Last updated: September 5, 2026",
+LAST_UPDATED = {"terms.html": "Last updated: December 17, 2026",
                 "privacy.html": "Last updated: December 10, 2026"}
 stale = [f for f, line in LAST_UPDATED.items() if line not in read(f)]
 check(f"PAY11 terms.html и privacy.html: строка даты обновлена "
@@ -774,24 +777,24 @@ check("PAY13 «App Store review» нет ни в одном html сайта (п�
 # прошёл бы), регистр не учитывается. Код — аудит Супервайзора
 # AUDIT-2026-09-05-pricing-three-skus-prep.md §C3.
 FREE_OK = ("Seafarer &mdash; free",     # абзац Plans: «Skipi Seafarer &mdash; free.»
-           "Seafarer app is free",      # lede/meta/og после правки C1
-           "free tier", "free trial")
+           "for seafarers is free",     # lede/meta/og (17.12.2026, дело 612)
+           "free trial")
 html = read("pricing/index.html")
 rest = re.sub(r"<style\b.*?</style>", " ", html, flags=re.S | re.I)
 for ok in FREE_OK:
     rest = re.sub(re.escape(ok), " ", rest, flags=re.I)
 stray = [re.sub(r"\s+", " ", rest[max(0, m.start()-35):m.end()+12])
          for m in re.finditer(r"\bfree\b", rest, re.I)]
-check("PAY13 /pricing/: «free» только у Seafarer и в free tier/free trial "
+check("PAY13 /pricing/: «free» только у Seafarer и в free trial "
       f"(кортеж {FREE_OK}; полный html)", not stray, f"лишнее: {stray}")
 
 # 05.09-II (три SKU): PAY6 читает цену только в хвосте «Broker|Crewing …
 # $N» — «Skipi Assistant &mdash; $5 per month» проходил мимо (аудит §C4,
 # MUT5). Глобальный пин: любая сумма `$N` в видимом тексте /pricing/ равна
 # 10 и хотя бы одна есть (пустое множество — тоже красный).
-pricing_amounts = set(re.findall(r"\$(\d+(?:\.\d+)?)", pricing_text))
-check("PAY14 /pricing/ (видимый текст): все суммы $N на странице = только "
-      f"${PRICE}, у всех трёх SKU (факт {sorted(pricing_amounts)})",
+pricing_amounts = set(re.findall(r"(?:\$|USD\s)(\d+(?:\.\d+)?)", pricing_text))
+check("PAY14 /pricing/ (видимый текст): все суммы на странице = только "
+      f"USD {PRICE}, у обоих платных планов (факт {sorted(pricing_amounts)})",
       pricing_amounts == {PRICE}, f"суммы: {sorted(pricing_amounts)}")
 
 # ── PAY15 (06.09): налог ВКЛЮЧЁН в цену, и страница это говорит ───
@@ -801,13 +804,15 @@ check("PAY14 /pricing/ (видимый текст): все суммы $N на с
 # неправда о налоге в платёжных документах, самый дорогой класс
 # расхождения для андеррайтинга. Негатив — по ВИДИМОМУ тексту обоих
 # документов, позитив — фраза о включённом налоге на каждом из них.
-TAX_BANNED = ("excluding VAT", "exclude VAT", "excludes VAT",
-              "added at checkout", "excluding tax", "plus VAT")
+# 17.12.2026 (дело 612): боевые цены Paddle — tax_mode external, налог добавляется при оплате. Сторож перевёрнут:
+# лгать теперь значит обещать «налог включён».
+TAX_BANNED = ("include VAT and sales tax", "tax included", "includes VAT",
+              "nothing is added on top", "inclusive of VAT")
 # Позитив требуется от двух документов, которые обязаны объяснить налог;
 # НЕГАТИВ — по ВСЕМУ сайту: аудит Супервайзора 06.09 показал, что та же
 # ложь, вставленная в /refunds/, оставляла сьют зелёным, пока денилист
 # смотрел ровно две страницы.
-TAX_MUST = "include VAT and sales tax"
+TAX_MUST = "do not include tax"
 TAX_PAGES = ("pricing/index.html", "terms.html")
 tax_bad = {}
 for page in HTML_FILES:
@@ -817,10 +822,10 @@ for page in HTML_FILES:
         tax_bad[page] = hits
 tax_silent = [page for page in TAX_PAGES
               if TAX_MUST not in strip_text(read(page))]
-check(f"PAY15 цена ВКЛЮЧАЕТ налог: фраза «{TAX_MUST}» есть на {TAX_PAGES}, "
-      f"а обещания «налог сверху» нет НИ НА ОДНОЙ странице {TAX_BANNED}",
+check(f"PAY15 налог СВЕРХУ: фраза «{TAX_MUST}» есть на {TAX_PAGES}, "
+      f"а обещания «налог включён» нет НИ НА ОДНОЙ странице {TAX_BANNED}",
       not tax_bad and not tax_silent,
-      f"обещает налог сверху: {tax_bad}; молчит о включённом: {tax_silent}")
+      f"обещает включённый налог: {tax_bad}; молчит о налоге сверху: {tax_silent}")
 
 # ── PAY16 (06.09): слова «seat» на сайте нет НИГДЕ ───────────────
 # OWNER 06.09: «место» снято из названий и текстов — сегодня продаётся
@@ -883,13 +888,13 @@ check(f"PAY17 любая пара «сумма + период» в любом ht
 # слово «Premium» — в lede). Сверка идёт по ЗАГОЛОВКАМ планов (<strong>),
 # а не по всей странице: иначе достаточно одной lede-строки «Crewing и
 # Broker по $11.45», и абзац плана мог бы остаться вовсе без цены.
-SKU_NAMES = ("Skipi Assistant Premium", "Skipi Crewing", "Skipi Broker")
+SKU_NAMES = ("Skipi Crewing", "Skipi Chartering")
 heads = [re.sub(r"\s+", " ", strip_text(h))
          for h in re.findall(r"<strong>(.*?)</strong>", pricing, re.S)]
 unpriced = [n for n in SKU_NAMES
-            if not any(n in h and f"${PRICE}" in h for h in heads)]
+            if not any(n in h and f"USD {PRICE}" in h for h in heads)]
 check(f"PAY18 /pricing/: каждое имя плана {SKU_NAMES} стоит в заголовке "
-      f"своего плана вместе с ценой ${PRICE}",
+      f"своего плана вместе с ценой USD {PRICE}",
       not unpriced, f"без цены рядом: {unpriced}")
 
 # ── PAY19 (06.09): платный план НЕ назван именем приложения ───────
