@@ -135,6 +135,8 @@ ALLOWED_HOSTS = {
     "assistant.skipi.app",
     # вход в Skipi веб и кабинет аккаунта (owner 27–28.11.2026, канон п.13)
     "account.skipi.app",
+    # страница курсов академии (owner 18.12.2026: с сайта к курсам не вело ничего)
+    "academy.skipi.app",
     "skipi.app",
     "fonts.googleapis.com",
     "fonts.gstatic.com",
@@ -1562,6 +1564,14 @@ check("PC3 /products/: у каждого продукта названы сис�
       and "No computer version yet" in _pc)
 check("PC4 /products/: основной Skipi стоит отдельно и ведёт на /downloads; страница в sitemap",
       'href="/downloads"' in _pc and "<loc>https://skipi.app/products/</loc>" in read("sitemap.xml"))
+# CR (owner 18.12.2026: «зашел на страницу курсов и не вижу на продаже» / «skipi.app view courses»): курсы академии продаются
+# на academy.skipi.app, а с сайта к ним не вело ничего. Путь гостя: главная → «Courses» → страница курсов с ценами.
+for _loc in ("index.html", "en/index.html"):
+    check(f"CR1 {_loc}: на входе видна ссылка «Courses» на страницу курсов академии",
+          '<a class="ghost" href="https://academy.skipi.app/store.html">Courses</a>' in main_of(read(_loc)))
+check("CR2 /products/: академия стоит в каталоге и ведёт на страницу курсов; цен на сайте нет — они в одном месте",
+      'id="courses"' in _pc and 'href="https://academy.skipi.app/store.html">View courses' in _pc
+      and "$" not in _pc.split('id="courses"', 1)[-1].split("</article>", 1)[0])
 _ds = read("draft-survey/index.html")
 _ds_hero = _ds.split('<section class="hero">', 1)[-1].split("</section>", 1)[0]
 check("PC5 /draft-survey/: без скрипта и для неизвестной системы — явный выбор, Windows не подставляется",
