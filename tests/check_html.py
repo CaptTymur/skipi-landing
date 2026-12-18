@@ -135,6 +135,8 @@ ALLOWED_HOSTS = {
     "assistant.skipi.app",
     # вход в Skipi веб и кабинет аккаунта (owner 27–28.11.2026, канон п.13)
     "account.skipi.app",
+    # страница курсов академии (owner 18.12.2026: с сайта к курсам не вело ничего)
+    "academy.skipi.app",
     "skipi.app",
     "fonts.googleapis.com",
     "fonts.gstatic.com",
@@ -1569,6 +1571,22 @@ check("PC3 /products/: у каждого продукта названы сис�
       and "No computer version yet" in _pc)
 check("PC4 /products/: основной Skipi стоит отдельно и ведёт на /downloads; страница в sitemap",
       'href="/downloads"' in _pc and "<loc>https://skipi.app/products/</loc>" in read("sitemap.xml"))
+# CR (owner 18.12.2026: «зашел на страницу курсов и не вижу на продаже» / «skipi.app view courses»; ответ на странице решений —
+# «отдельная страница курсов на skipi.app с ценами»): путь гостя — главная → «Courses» → /courses/ с ценами → страница курса академии.
+for _loc in ("index.html", "en/index.html"):
+    check(f"CR1 {_loc}: на входе видна ссылка «Courses» на страницу курсов сайта",
+          '<a class="ghost" href="/courses/">Courses</a>' in main_of(read(_loc)))
+check("CR2 /products/: академия стоит в каталоге и ведёт на /courses/; цены — только на странице курсов",
+      'id="courses"' in _pc and 'href="/courses/">Courses and prices' in _pc
+      and "$" not in _pc.split('id="courses"', 1)[-1].split("</article>", 1)[0])
+_cr = read("courses/index.html") if (ROOT / "courses/index.html").exists() else ""
+_cr_cards = [c.split("</article>", 1)[0] for c in _cr.split('<article class="product" id="')[1:]]
+check("CR3 /courses/: три курса, у каждого цена в USD и кнопка на свою страницу курса академии; страница в sitemap",
+      [c.split('"', 1)[0] for c in _cr_cards] == ["captain", "captain-live", "bulker"]
+      and all(re.search(r'class="course-price">\$[\d,]+<small>USD</small>', c)
+              and 'href="https://academy.skipi.app/course.html?course=b1%2F' in c for c in _cr_cards)
+      and '<link rel="canonical" href="https://skipi.app/courses/">' in _cr
+      and "<loc>https://skipi.app/courses/</loc>" in read("sitemap.xml"))
 _ds = read("draft-survey/index.html")
 _ds_hero = _ds.split('<section class="hero">', 1)[-1].split("</section>", 1)[0]
 check("PC5 /draft-survey/: без скрипта и для неизвестной системы — явный выбор, Windows не подставляется",
