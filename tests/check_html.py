@@ -1368,6 +1368,13 @@ for slug in ("seafarer", "crewing", "chartering"):
           and f'href="https://account.skipi.app/login?profile={slug}"' in finale
           and html.count(f'href="https://account.skipi.app/login?profile={slug}"') == 2
           and html.count('class="scene"') == 5)
+# 18.12.2026 (дело 821, слово владельца «название — только на странице skipi.app/chartering»): пилот назван словами,
+# по которым брокер узнаёт рынок, — в заголовке страницы и в первой сцене.
+_ch = read("chartering/index.html")
+check("BZ2 chartering/index.html: «Black Sea Freight Market» в <title>, в <h1> и слова о грузах и позициях в первой сцене",
+      "<title>Black Sea Freight Market" in _ch
+      and '<h1 class="reveal">Black Sea Freight Market.</h1>' in _ch
+      and "Live cargo offers and open vessel positions." in _ch.split('id="cargo"', 1)[0])
 # BZ1 (owner 14.12.2026, дело 782, tasks/108): со страницы «Фрахтования» — явный переход на живой «Базар» без входа.
 check("BZ1 chartering/index.html: первая сцена ведёт на витрину account.skipi.app/bazar/",
       '<a class="ghost reveal" href="https://account.skipi.app/bazar/">See the live Bazar'
