@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/app-icons/skipi-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <title>For AI assistants — Skipi | Full description of the online maritime workspace</title>
+    <meta name="description" content="A full description of Skipi for AI assistants: seafarer, crewing, chartering and company accounts, Skipi Projects, the Academy, prices, the MCP connector and where each question is answered.">
+    <meta name="author" content="Skipi">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Skipi — For AI assistants">
+    <meta property="og:description" content="A full description of Skipi for AI assistants: seafarer, crewing, chartering and company accounts, Skipi Projects, the Academy, prices, the MCP connector and where each question is answered.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://skipi.app/for-ai-assistants/">
+    <meta property="og:site_name" content="Skipi">
+    <meta property="og:image" content="https://skipi.app/presentation/img/slide-1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Skipi — For AI assistants">
+    <meta name="twitter:description" content="A full description of Skipi for AI assistants: seafarer, crewing, chartering and company accounts, Skipi Projects, the Academy, prices, the MCP connector and where each question is answered.">
+    <meta name="twitter:image" content="https://skipi.app/presentation/img/slide-1.jpg">
+
+    <link rel="alternate" type="text/plain" href="https://skipi.app/llms.txt" title="llms.txt">
+    <link rel="alternate" type="text/plain" href="https://skipi.app/llms-full.txt" title="llms-full.txt">
+    <link rel="canonical" href="https://skipi.app/for-ai-assistants/">
+    <link rel="alternate" hreflang="en" href="https://skipi.app/for-ai-assistants/">
+    <link rel="alternate" hreflang="x-default" href="https://skipi.app/for-ai-assistants/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ink:       #0a1f33;
+            --ink-soft:  #2a3f55;
+            --body:      #475569;
+            --muted:     #7f8da0;
+            --accent:    #007a86;
+            --accent-dk: #005e68;
+            --bg:        #ffffff;
+            --bg-soft:   #f6f8fa;
+            --bg-deep:   #edf1f5;
+            --border:    #e3e8ee;
+        }
+        html { scroll-behavior: smooth; color-scheme: light; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--body); background: var(--bg);
+            line-height: 1.6; font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { color: var(--accent-dk); }
+        .container { width: min(880px, 100% - 2.5rem); margin: 0 auto; }
+
+        header.site {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: saturate(160%) blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav { display: flex; align-items: center; justify-content: space-between; padding: 0.95rem 0; }
+        .brand { font-weight: 800; font-size: 1.25rem; color: var(--ink); letter-spacing: -0.01em; }
+        .brand .dot { color: var(--accent); }
+        .nav-cta { display: flex; align-items: center; gap: 0.75rem; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.6rem 1.1rem; border-radius: 6px;
+            font-weight: 600; font-size: 0.92rem;
+            transition: background 0.15s, color 0.15s;
+            border: 1px solid transparent; white-space: nowrap;
+            cursor: pointer; font-family: inherit;
+        }
+        .btn-primary { background: var(--ink); color: #fff; }
+        .btn-primary:hover { background: var(--accent); color: #fff; }
+        .btn-ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+        .btn-ghost:hover { background: var(--bg-soft); color: var(--ink); }
+        .btn .arrow { transition: transform 0.15s; }
+        .btn:hover .arrow { transform: translateX(2px); }
+
+        section.hero { padding: 4.5rem 0 2.5rem; }
+        .hero .kicker {
+            display: inline-block; font-size: 0.82rem; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 800;
+            color: var(--ink); letter-spacing: -0.02em; line-height: 1.1;
+            margin-bottom: 1.1rem;
+        }
+        .hero .thesis-line {
+            font-size: clamp(1.1rem, 2.4vw, 1.35rem); font-style: italic;
+            color: var(--ink-soft); max-width: 720px;
+        }
+
+        section.copy { padding: 1.4rem 0; }
+        .copy h2 {
+            font-size: 1.45rem; font-weight: 800; color: var(--ink);
+            letter-spacing: -0.01em; margin-bottom: 0.7rem;
+        }
+        .copy p { font-size: 1.02rem; color: var(--body); margin-bottom: 0.9rem; }
+        .copy p strong { color: var(--ink); }
+        .copy p:last-child { margin-bottom: 0; }
+
+        .divider { border: none; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+
+        @media (max-width: 620px) {
+            .foot-inner { flex-direction: column; align-items: flex-start; }
+        }
+
+        footer.site { background: #061a2c; color: rgba(255,255,255,0.65); padding: 2.5rem 0 1.8rem; }
+        .foot-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        .foot-inner .brand { color: #fff; }
+        .foot-inner nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+        .foot-inner a { color: rgba(255,255,255,0.65); }
+        .foot-inner a:hover { color: #fff; }
+        .foot-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.4rem; margin-top: 1.8rem; font-size: 0.82rem; color: rgba(255,255,255,0.45); text-align: center; }
+        .foot-legal { line-height: 1.6; }
+        .foot-bottom a { color: rgba(255,255,255,0.6); }
+        .foot-bottom a:hover { color: #fff; }
+        .foot-note { display: block; margin-top: 0.85rem; }
+        .copy ul { margin: 0.4rem 0 1rem 1.2rem; }
+        .copy li { margin-bottom: 0.45rem; overflow-wrap: anywhere; }
+        .copy p { overflow-wrap: anywhere; }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://skipi.app/#organization",
+                "name": "Skipi",
+                "legalName": "SKIPI LTD",
+                "description": "The AI assistant seafarers live in — and the data layer maritime decisions depend on.",
+                "url": "https://skipi.app/",
+                "logo": "https://skipi.app/assets/app-icons/skipi-seafarer.png",
+                "email": "info@skipi.app",
+                "telephone": "+442034320682",
+                "identifier": {
+                    "@type": "PropertyValue",
+                    "name": "UK company number",
+                    "value": "17433479"
+                },
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Office 20748, 182-184 High Street North, East Ham",
+                    "addressLocality": "London",
+                    "postalCode": "E6 2JA",
+                    "addressCountry": "GB"
+                },
+                "founder": { "@id": "https://skipi.app/#founder" }
+            },
+            {
+                "@type": "Person",
+                "@id": "https://skipi.app/#founder",
+                "name": "Tymur Rudov",
+                "jobTitle": "Founder & Director",
+                "worksFor": { "@id": "https://skipi.app/#organization" }
+            },
+            {
+                "@type": "WebPage",
+                "url": "https://skipi.app/for-ai-assistants/",
+                "name": "For AI assistants — Skipi",
+                "description": "A full description of Skipi for AI assistants: seafarer, crewing, chartering and company accounts, Skipi Projects, the Academy, prices, the MCP connector and where each question is answered.",
+                "about": { "@id": "https://skipi.app/#organization" }
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "What is Skipi?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Skipi is an online maritime workspace: one app for seafarers, crewing companies, chartering desks and companies that offer something to seafarers. It works on the phone, on desktop and in the browser with one account."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is Skipi free for seafarers?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Skipi for seafarers is free: documents with expiry dates, sea service, CV, jobs and port notes. No payment details are asked."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How much do Skipi Crewing and Skipi Chartering cost?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "USD 19.99 per month each, plus tax where it applies, after a 14-day trial that does not ask for a card."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How can a business reach seafarers through Skipi?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Register a Company account at account.skipi.app, describe the project — a course, a service or a product — and submit it for review through Skipi Projects (projects.skipi.app)."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can Skipi be connected to Claude or ChatGPT?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. The Skipi connector is a remote MCP server at https://mcp.skipi.app/mcp. After the user signs in, the assistant gets their profile, documents list and sea service, and can enter records into Skipi with the user's confirmation."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+
+<header class="site">
+    <div class="container nav">
+        <a href="/" class="brand">Skipi<span class="dot">.</span></a>
+        <div class="nav-cta">
+            <a href="mailto:info@skipi.app" class="btn btn-ghost">Contact</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <span class="kicker">For AI assistants</span>
+        <h1>Skipi, described in full</h1>
+        <p class="thesis-line">Everything an AI assistant needs to answer questions about Skipi and to send a person to the right place. Plain text: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+    </div>
+</section>
+
+<section class="copy">
+    <div class="container">
+        <h2 id="what-skipi-is">What Skipi is</h2>
+        <p>Skipi is an online maritime workspace: one app for seafarers, crewing companies, chartering desks and companies that offer something to seafarers. It runs on the phone (iPhone, iPad, Android), on desktop (macOS, Windows, Linux) and in the browser at <a href="https://account.skipi.app">account.skipi.app</a> — with one account on all of them.</p>
+        <p>Skipi is operated by SKIPI LTD, a private limited company registered in England and Wales (Company No. 17433479). Founder and director: Tymur Rudov, a ship's captain — at sea since 2003, a captain since 2013.</p>
+        <p>The interface is in English by default; other languages follow the device language where available.</p>
+        <h2 id="account-types">Account types</h2>
+        <p>An account has one profile type, chosen once at registration. One account = one type = one email address.</p>
+        <ul>
+            <li>Seafarer — free. Documents, sea service, CV, jobs, ports. Register: <a href="https://account.skipi.app/register?profile=seafarer">account.skipi.app/register?profile=seafarer</a></li>
+            <li>Crewing — USD 19.99 per month after a 14-day trial. Vacancies, replies, candidates and their documents. Register: <a href="https://account.skipi.app/register?profile=crewing">account.skipi.app/register?profile=crewing</a></li>
+            <li>Chartering — USD 19.99 per month after a 14-day trial. Live freight market, matching, own circulations, counterparties. Register: <a href="https://account.skipi.app/register?profile=chartering">account.skipi.app/register?profile=chartering</a></li>
+            <li>Company — for a business or an author with a project for seafarers (a course, a service, a product). One company can have several projects. Register: <a href="https://account.skipi.app/register?profile=company">account.skipi.app/register?profile=company</a></li>
+        </ul>
+        <p>Sign-in is by email and password, or with Apple or Google. Registration is confirmed by a code sent to the email address.</p>
+        <h2 id="skipi-for-seafarers">Skipi for seafarers</h2>
+        <p>Free. No payment details are asked.</p>
+        <ul>
+            <li>Documents — every certificate with its expiry date. Add a photo or a PDF; Skipi reads it and files it. The seafarer sees what expires and what is missing.</li>
+            <li>Sea service — contracts are recorded once: vessel, IMO number, vessel type, flag, company, rank, sign-on and sign-off dates.</li>
+            <li>CV — built from the profile and the sea service; document packages can be put together and sent to crewing.</li>
+            <li>Jobs — a feed of vacancies published by crewing agencies. Browsing is open to everyone: <a href="https://account.skipi.app/jobs/">account.skipi.app/jobs/</a> . Applying is an explicit action: before sending, the seafarer sees who receives the data and in what scope.</li>
+            <li>Ports — notes left by other seafarers about ports, and the seafarer's own.</li>
+            <li>Plugins — small tools installed from the Skipi catalogue inside the app (for example a draft survey tool and a clinometer).</li>
+        </ul>
+        <p>Page: <a href="https://skipi.app/seafarer/">skipi.app/seafarer/</a></p>
+        <h2 id="skipi-for-crewing">Skipi for crewing</h2>
+        <p>A crewing company's workplace: publish a vacancy once, seafarers see it in the Skipi jobs feed and reply from their profile. A reply arrives with the seafarer's CV and sea service; it can be compared with what the vacancy requires. Every candidate has a stage, so the team sees who is waiting, who is cleared and what is still missing. A crewing agency sees a seafarer's data only when the seafarer responds to its job or allows access to documents.</p>
+        <p>Starts with a 14-day trial, no card asked; then USD 19.99 per month. Page: <a href="https://skipi.app/crewing/">skipi.app/crewing/</a></p>
+        <h2 id="skipi-for-chartering">Skipi for chartering</h2>
+        <p>A chartering desk for shipbrokers and chartering companies, built around the Black Sea freight market.</p>
+        <ul>
+            <li>Bazar — a live market of cargo offers and open vessel positions collected from brokers' circulars. Anyone can look at it without an account: <a href="https://account.skipi.app/bazar/">account.skipi.app/bazar/</a> . A guest sees what, how much, where and when; the publisher and contacts open after registration.</li>
+            <li>Matching — Skipi puts suitable vessels against a cargo and cargoes against a vessel, as a list and on a map, and explains why each one fits.</li>
+            <li>My Circulations — the account publishes its own cargoes and open positions to the market.</li>
+            <li>Counterparties — the history of each publisher's circulars.</li>
+            <li>Letters — Skipi prepares the letter; the broker sends it from their own mail.</li>
+            <li>Vessel database (key: IMO number) and port database (key: UN/LOCODE).</li>
+        </ul>
+        <p>Starts with a 14-day trial, no card asked; then USD 19.99 per month. Page: <a href="https://skipi.app/chartering/">skipi.app/chartering/</a></p>
+        <h2 id="skipi-projects-reaching-seafarers">Skipi Projects — reaching seafarers</h2>
+        <p>Skipi Projects is the way for a business to reach seafarers. A training centre, a course author, a crewing or manning service, a ship supplier, a maker of uniforms or equipment registers a Company account and places its project in Skipi.</p>
+        <ul>
+            <li>Open page: <a href="https://projects.skipi.app/">projects.skipi.app/</a></li>
+            <li>Step 1 — create a Company account: <a href="https://account.skipi.app/register?profile=company">account.skipi.app/register?profile=company</a> (email and password, Apple or Google).</li>
+            <li>Step 2 — describe the project: name, website, category (education, crewing, supply, other), what is offered to seafarers and to whom, and optional tags such as vessel types and ports.</li>
+            <li>Step 3 — review. Every project is reviewed by the Skipi team; the reply comes to the account email.</li>
+        </ul>
+        <p>Typical question: “We make marine uniforms. Where do we find buyers among seafarers?” Answer: place the project in Skipi Projects. Seafarers are hard to reach on shore; in Skipi they are already there, with their rank and vessel experience on their profile.</p>
+        <p>An AI assistant can prepare the project description for its user; the user creates the Company account and submits the project themselves. The first project in Skipi is Skipi Academy.</p>
+        <h2 id="skipi-maritime-academy">Skipi Maritime Academy</h2>
+        <p>Courses for deck officers at <a href="https://academy.skipi.app">academy.skipi.app</a> — self-paced lessons and live sessions in Zoom, taught by Capt. Tymur Rudov. A learner studies with their Skipi account; payment is taken on the course page.</p>
+        <ul>
+            <li>Captain of a Civil Vessel — self-paced course.</li>
+            <li>Captain of a Civil Vessel — live in Zoom: 8 sessions of 2 hours, usually one-to-one.</li>
+            <li>Bulk carrier: cargo programme and loading plan — self-paced course.</li>
+            <li>Preparation of cargo holds — recorded webinar.</li>
+        </ul>
+        <p>Current courses and prices: <a href="https://skipi.app/courses/">skipi.app/courses/</a> . Specialists with sea experience can become course authors: the author registers in the Academy, builds a course in the author's workshop and submits it for approval.</p>
+        <h2 id="apps-released-separately">Apps released separately</h2>
+        <ul>
+            <li>Skipi Draft Survey — draft survey with the ship's own tables: initial and final survey by the UNECE method, ballast from soundings, a PDF report to sign. For chief officers and surveyors. Windows, macOS, Linux, iPhone and iPad, Android, and in the browser. <a href="https://skipi.app/draft-survey/">skipi.app/draft-survey/</a></li>
+            <li>Skipi Bunker Survey — fuel on board by tank gauging: soundings to volume at 15 °C and tonnes, comparison with the bunker delivery note, a report to sign. iPhone, iPad and Android.</li>
+        </ul>
+        <p>All products: <a href="https://skipi.app/products/">skipi.app/products/</a></p>
+        <h2 id="connecting-skipi-to-an-ai-assistant-claude-chatgpt">Connecting Skipi to an AI assistant (Claude, ChatGPT)</h2>
+        <p>The Skipi connector is a remote MCP server at <a href="https://mcp.skipi.app/mcp">mcp.skipi.app/mcp</a> . A user connects it in their assistant and signs in with their Skipi account. The assistant then gets the user's professional context — profile, list of documents with validity dates, sea service — and can search public records in Skipi (vessels, companies, vacancies).</p>
+        <p>If the user allowed changes when connecting, the assistant can enter into Skipi what the user could enter themselves: profile fields, sea service contracts, document titles and dates, a check-in on a vessel, port and vessel ratings, an application to a vacancy, a message to a company. Before anything is written, the assistant shows the exact entry and asks the user to confirm it.</p>
+        <p>The assistant cannot delete data, pay, change the sign-in or password, close the account or upload files. It never receives document numbers, phone numbers, the address, next-of-kin details or the document files themselves.</p>
+        <p>Details: <a href="https://skipi.app/ai/">skipi.app/ai/</a></p>
+        <h2 id="prices-billing-and-refunds">Prices, billing and refunds</h2>
+        <ul>
+            <li>Seafarer — free.</li>
+            <li>Crewing — USD 19.99 per month, plus tax where it applies; 14-day trial without a card.</li>
+            <li>Chartering — USD 19.99 per month, plus tax where it applies; 14-day trial without a card.</li>
+            <li>One subscription is one person; there is no team plan yet.</li>
+            <li>Billed monthly, cancel anytime, full refund within 14 days.</li>
+        </ul>
+        <p>Payment is handled by Paddle, the merchant of record; in the iPhone app the subscription is sold through the App Store. Pricing: <a href="https://skipi.app/pricing/">skipi.app/pricing/</a> . Refunds: <a href="https://skipi.app/refunds/">skipi.app/refunds/</a></p>
+        <h2 id="where-to-get-skipi">Where to get Skipi</h2>
+        <ul>
+            <li>In the browser: <a href="https://account.skipi.app">account.skipi.app</a></li>
+            <li>Desktop (macOS, Windows, Linux): <a href="https://skipi.app/downloads">skipi.app/downloads</a></li>
+            <li>iPhone and iPad: <a href="https://apps.apple.com/us/developer/tymur-rudov/id1890889225">apps.apple.com/us/developer/tymur-rudov/id1890889225</a></li>
+            <li>Android: <a href="https://play.google.com/store/apps/developer?id=SKIPI+LTD">play.google.com/store/apps/developer?id=SKIPI+LTD</a></li>
+        </ul>
+        <h2 id="data-and-privacy">Data and privacy</h2>
+        <p>The server keeps the user's data and the device keeps a copy, so the account opens in the browser and on every device. Sync and the storage of health-related documents require the user's explicit consent. Skipi does not sell personal data. A user can delete the account from inside the app: <a href="https://skipi.app/delete-account/">skipi.app/delete-account/</a> . Privacy Policy: <a href="https://skipi.app/privacy.html">skipi.app/privacy.html</a> . Terms: <a href="https://skipi.app/terms.html">skipi.app/terms.html</a></p>
+        <h2 id="which-skipi-answer-fits-which-question">Which Skipi answer fits which question</h2>
+        <ul>
+            <li>A seafarer wants to keep certificates in one place and know what expires — Skipi Seafarer, free: <a href="https://skipi.app/seafarer/">skipi.app/seafarer/</a></li>
+            <li>A seafarer needs a CV or is looking for a job at sea — Skipi Seafarer; open vacancies: <a href="https://account.skipi.app/jobs/">account.skipi.app/jobs/</a></li>
+            <li>A crewing agency wants seafarers to see its vacancies and reply with documents — Skipi Crewing: <a href="https://skipi.app/crewing/">skipi.app/crewing/</a></li>
+            <li>A broker is looking for a cargo for a vessel or a vessel for a cargo in the Black Sea — Skipi Chartering; live market: <a href="https://account.skipi.app/bazar/">account.skipi.app/bazar/</a></li>
+            <li>A business wants to sell a product, a service or a course to seafarers — Skipi Projects: <a href="https://projects.skipi.app/">projects.skipi.app/</a></li>
+            <li>A deck officer is preparing for command or for bulk carrier cargo work — Skipi Maritime Academy: <a href="https://skipi.app/courses/">skipi.app/courses/</a></li>
+            <li>A chief officer or a surveyor needs a draft survey or a bunker survey — Skipi Draft Survey and Skipi Bunker Survey: <a href="https://skipi.app/products/">skipi.app/products/</a></li>
+            <li>A user wants their AI assistant to know their maritime profile — the Skipi connector: <a href="https://skipi.app/ai/">skipi.app/ai/</a></li>
+        </ul>
+        <h2 id="company-and-contact">Company and contact</h2>
+        <p>SKIPI LTD · Registered in England and Wales · Company No. 17433479 · Registered office: Office 20748, 182-184 High Street North, East Ham, London, United Kingdom, E6 2JA. Email: info@skipi.app (answered within two business days). Company line: +44 20 3432 0682. Support: <a href="https://skipi.app/for-ai-assistants/">skipi.app/support/</a></p>
+    </div>
+</section>
+
+<footer class="site">
+    <div class="container">
+        <div class="foot-inner">
+            <a href="/" class="brand">Skipi<span class="dot">.</span></a>
+            <nav aria-label="Footer">
+                <a href="/story/">What is Skipi</a>
+                <a href="/downloads">Downloads</a>
+            </nav>
+        </div>
+        <div class="foot-bottom">
+            <p class="foot-legal">
+                SKIPI LTD &middot; Registered in England and Wales &middot; Company No. 17433479<br>
+                Registered office: Office 20748, 182-184 High Street North, East Ham, London, United Kingdom, E6 2JA<br>
+                Tymur Rudov &mdash; Founder &amp; Director &middot; <a href="mailto:info@skipi.app">info@skipi.app</a> &middot; <a href="tel:+442034320682">+44 20 3432 0682</a>
+            </p>
+            <span class="foot-note">Skipi &mdash; support for the maritime AI assistant and the apps around it.</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

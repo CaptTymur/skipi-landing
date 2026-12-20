@@ -1,0 +1,145 @@
+# Skipi
+
+> Skipi is an online maritime workspace: one app for seafarers, crewing companies, chartering desks and companies that offer something to seafarers — on the phone, on desktop and in the browser. Operated by SKIPI LTD (England and Wales, Company No. 17433479).
+
+HTML version of this text: https://skipi.app/for-ai-assistants/
+
+## What Skipi is
+
+Skipi is an online maritime workspace: one app for seafarers, crewing companies, chartering desks and companies that offer something to seafarers. It runs on the phone (iPhone, iPad, Android), on desktop (macOS, Windows, Linux) and in the browser at https://account.skipi.app — with one account on all of them.
+
+Skipi is operated by SKIPI LTD, a private limited company registered in England and Wales (Company No. 17433479). Founder and director: Tymur Rudov, a ship's captain — at sea since 2003, a captain since 2013.
+
+The interface is in English by default; other languages follow the device language where available.
+
+## Account types
+
+An account has one profile type, chosen once at registration. One account = one type = one email address.
+
+- Seafarer — free. Documents, sea service, CV, jobs, ports. Register: https://account.skipi.app/register?profile=seafarer
+- Crewing — USD 19.99 per month after a 14-day trial. Vacancies, replies, candidates and their documents. Register: https://account.skipi.app/register?profile=crewing
+- Chartering — USD 19.99 per month after a 14-day trial. Live freight market, matching, own circulations, counterparties. Register: https://account.skipi.app/register?profile=chartering
+- Company — for a business or an author with a project for seafarers (a course, a service, a product). One company can have several projects. Register: https://account.skipi.app/register?profile=company
+
+Sign-in is by email and password, or with Apple or Google. Registration is confirmed by a code sent to the email address.
+
+## Skipi for seafarers
+
+Free. No payment details are asked.
+
+- Documents — every certificate with its expiry date. Add a photo or a PDF; Skipi reads it and files it. The seafarer sees what expires and what is missing.
+- Sea service — contracts are recorded once: vessel, IMO number, vessel type, flag, company, rank, sign-on and sign-off dates.
+- CV — built from the profile and the sea service; document packages can be put together and sent to crewing.
+- Jobs — a feed of vacancies published by crewing agencies. Browsing is open to everyone: https://account.skipi.app/jobs/ . Applying is an explicit action: before sending, the seafarer sees who receives the data and in what scope.
+- Ports — notes left by other seafarers about ports, and the seafarer's own.
+- Plugins — small tools installed from the Skipi catalogue inside the app (for example a draft survey tool and a clinometer).
+
+Page: https://skipi.app/seafarer/
+
+## Skipi for crewing
+
+A crewing company's workplace: publish a vacancy once, seafarers see it in the Skipi jobs feed and reply from their profile. A reply arrives with the seafarer's CV and sea service; it can be compared with what the vacancy requires. Every candidate has a stage, so the team sees who is waiting, who is cleared and what is still missing. A crewing agency sees a seafarer's data only when the seafarer responds to its job or allows access to documents.
+
+Starts with a 14-day trial, no card asked; then USD 19.99 per month. Page: https://skipi.app/crewing/
+
+## Skipi for chartering
+
+A chartering desk for shipbrokers and chartering companies, built around the Black Sea freight market.
+
+- Bazar — a live market of cargo offers and open vessel positions collected from brokers' circulars. Anyone can look at it without an account: https://account.skipi.app/bazar/ . A guest sees what, how much, where and when; the publisher and contacts open after registration.
+- Matching — Skipi puts suitable vessels against a cargo and cargoes against a vessel, as a list and on a map, and explains why each one fits.
+- My Circulations — the account publishes its own cargoes and open positions to the market.
+- Counterparties — the history of each publisher's circulars.
+- Letters — Skipi prepares the letter; the broker sends it from their own mail.
+- Vessel database (key: IMO number) and port database (key: UN/LOCODE).
+
+Starts with a 14-day trial, no card asked; then USD 19.99 per month. Page: https://skipi.app/chartering/
+
+## Skipi Projects — reaching seafarers
+
+Skipi Projects is the way for a business to reach seafarers. A training centre, a course author, a crewing or manning service, a ship supplier, a maker of uniforms or equipment registers a Company account and places its project in Skipi.
+
+- Open page: https://projects.skipi.app/
+- Step 1 — create a Company account: https://account.skipi.app/register?profile=company (email and password, Apple or Google).
+- Step 2 — describe the project: name, website, category (education, crewing, supply, other), what is offered to seafarers and to whom, and optional tags such as vessel types and ports.
+- Step 3 — review. Every project is reviewed by the Skipi team; the reply comes to the account email.
+
+Typical question: “We make marine uniforms. Where do we find buyers among seafarers?” Answer: place the project in Skipi Projects. Seafarers are hard to reach on shore; in Skipi they are already there, with their rank and vessel experience on their profile.
+
+An AI assistant can prepare the project description for its user; the user creates the Company account and submits the project themselves. The first project in Skipi is Skipi Academy.
+
+## Skipi Maritime Academy
+
+Courses for deck officers at https://academy.skipi.app — self-paced lessons and live sessions in Zoom, taught by Capt. Tymur Rudov. A learner studies with their Skipi account; payment is taken on the course page.
+
+- Captain of a Civil Vessel — self-paced course.
+- Captain of a Civil Vessel — live in Zoom: 8 sessions of 2 hours, usually one-to-one.
+- Bulk carrier: cargo programme and loading plan — self-paced course.
+- Preparation of cargo holds — recorded webinar.
+
+Current courses and prices: https://skipi.app/courses/ . Specialists with sea experience can become course authors: the author registers in the Academy, builds a course in the author's workshop and submits it for approval.
+
+## Apps released separately
+
+- Skipi Draft Survey — draft survey with the ship's own tables: initial and final survey by the UNECE method, ballast from soundings, a PDF report to sign. For chief officers and surveyors. Windows, macOS, Linux, iPhone and iPad, Android, and in the browser. https://skipi.app/draft-survey/
+- Skipi Bunker Survey — fuel on board by tank gauging: soundings to volume at 15 °C and tonnes, comparison with the bunker delivery note, a report to sign. iPhone, iPad and Android.
+
+All products: https://skipi.app/products/
+
+## Connecting Skipi to an AI assistant (Claude, ChatGPT)
+
+The Skipi connector is a remote MCP server at https://mcp.skipi.app/mcp . A user connects it in their assistant and signs in with their Skipi account. The assistant then gets the user's professional context — profile, list of documents with validity dates, sea service — and can search public records in Skipi (vessels, companies, vacancies).
+
+If the user allowed changes when connecting, the assistant can enter into Skipi what the user could enter themselves: profile fields, sea service contracts, document titles and dates, a check-in on a vessel, port and vessel ratings, an application to a vacancy, a message to a company. Before anything is written, the assistant shows the exact entry and asks the user to confirm it.
+
+The assistant cannot delete data, pay, change the sign-in or password, close the account or upload files. It never receives document numbers, phone numbers, the address, next-of-kin details or the document files themselves.
+
+Details: https://skipi.app/ai/
+
+## Prices, billing and refunds
+
+- Seafarer — free.
+- Crewing — USD 19.99 per month, plus tax where it applies; 14-day trial without a card.
+- Chartering — USD 19.99 per month, plus tax where it applies; 14-day trial without a card.
+- One subscription is one person; there is no team plan yet.
+- Billed monthly, cancel anytime, full refund within 14 days.
+
+Payment is handled by Paddle, the merchant of record; in the iPhone app the subscription is sold through the App Store. Pricing: https://skipi.app/pricing/ . Refunds: https://skipi.app/refunds/
+
+## Where to get Skipi
+
+- In the browser: https://account.skipi.app
+- Desktop (macOS, Windows, Linux): https://skipi.app/downloads
+- iPhone and iPad: https://apps.apple.com/us/developer/tymur-rudov/id1890889225
+- Android: https://play.google.com/store/apps/developer?id=SKIPI+LTD
+
+## Data and privacy
+
+The server keeps the user's data and the device keeps a copy, so the account opens in the browser and on every device. Sync and the storage of health-related documents require the user's explicit consent. Skipi does not sell personal data. A user can delete the account from inside the app: https://skipi.app/delete-account/ . Privacy Policy: https://skipi.app/privacy.html . Terms: https://skipi.app/terms.html
+
+## Which Skipi answer fits which question
+
+- A seafarer wants to keep certificates in one place and know what expires — Skipi Seafarer, free: https://skipi.app/seafarer/
+- A seafarer needs a CV or is looking for a job at sea — Skipi Seafarer; open vacancies: https://account.skipi.app/jobs/
+- A crewing agency wants seafarers to see its vacancies and reply with documents — Skipi Crewing: https://skipi.app/crewing/
+- A broker is looking for a cargo for a vessel or a vessel for a cargo in the Black Sea — Skipi Chartering; live market: https://account.skipi.app/bazar/
+- A business wants to sell a product, a service or a course to seafarers — Skipi Projects: https://projects.skipi.app/
+- A deck officer is preparing for command or for bulk carrier cargo work — Skipi Maritime Academy: https://skipi.app/courses/
+- A chief officer or a surveyor needs a draft survey or a bunker survey — Skipi Draft Survey and Skipi Bunker Survey: https://skipi.app/products/
+- A user wants their AI assistant to know their maritime profile — the Skipi connector: https://skipi.app/ai/
+
+## Company and contact
+
+SKIPI LTD · Registered in England and Wales · Company No. 17433479 · Registered office: Office 20748, 182-184 High Street North, East Ham, London, United Kingdom, E6 2JA. Email: info@skipi.app (answered within two business days). Company line: +44 20 3432 0682. Support: https://skipi.app/support/
+
+## Questions and answers
+
+**What is Skipi?** Skipi is an online maritime workspace: one app for seafarers, crewing companies, chartering desks and companies that offer something to seafarers. It works on the phone, on desktop and in the browser with one account.
+
+**Is Skipi free for seafarers?** Yes. Skipi for seafarers is free: documents with expiry dates, sea service, CV, jobs and port notes. No payment details are asked.
+
+**How much do Skipi Crewing and Skipi Chartering cost?** USD 19.99 per month each, plus tax where it applies, after a 14-day trial that does not ask for a card.
+
+**How can a business reach seafarers through Skipi?** Register a Company account at account.skipi.app, describe the project — a course, a service or a product — and submit it for review through Skipi Projects (projects.skipi.app).
+
+**Can Skipi be connected to Claude or ChatGPT?** Yes. The Skipi connector is a remote MCP server at https://mcp.skipi.app/mcp. After the user signs in, the assistant gets their profile, documents list and sea service, and can enter records into Skipi with the user's confirmation.
