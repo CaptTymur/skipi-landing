@@ -1,0 +1,40 @@
+# Skipi
+
+> Skipi is an online maritime workspace: one app for seafarers, crewing companies, chartering desks and companies that offer something to seafarers — on the phone, on desktop and in the browser. Seafarers use it free; Crewing and Chartering cost USD 19.99 per month after a 14-day trial. Operated by SKIPI LTD (England and Wales, Company No. 17433479).
+
+The full description in one file: https://skipi.app/llms-full.txt
+
+## About Skipi
+
+- [For AI assistants](https://skipi.app/for-ai-assistants/): the full description of Skipi — account types, modules, prices, which question is answered where
+- [What is Skipi](https://skipi.app/story/): the product in a few screens
+- [Pricing](https://skipi.app/pricing/): plans, trial, billing
+- [Support](https://skipi.app/support/): how to reach SKIPI LTD
+
+## Account types
+
+- [Skipi for seafarers](https://skipi.app/seafarer/): documents with expiry dates, sea service, CV, jobs, ports — free
+- [Skipi for crewing](https://skipi.app/crewing/): vacancies, replies with documents, candidates in one flow
+- [Skipi for chartering](https://skipi.app/chartering/): Black Sea freight market, matching of cargoes and vessels
+- [Skipi Projects](https://projects.skipi.app/): a Company account places a course, a service or a product in front of seafarers
+
+## Open without an account
+
+- [Bazar](https://account.skipi.app/bazar/): live cargo offers and open vessel positions
+- [Jobs](https://account.skipi.app/jobs/): vacancies for seafarers from crewing agencies
+
+## Products
+
+- [Courses](https://skipi.app/courses/): Skipi Maritime Academy — courses for deck officers and their prices
+- [Products](https://skipi.app/products/): Skipi Draft Survey and Skipi Bunker Survey, released separately
+- [Downloads](https://skipi.app/downloads): desktop builds and links to the App Store and Google Play
+
+## AI assistants
+
+- [Skipi connector](https://skipi.app/ai/): remote MCP server at https://mcp.skipi.app/mcp for Claude and ChatGPT — the user's profile, documents and sea service in the chat, and entries into Skipi with the user's confirmation
+
+## Legal
+
+- [Terms](https://skipi.app/terms.html)
+- [Privacy Policy](https://skipi.app/privacy.html)
+- [Refunds](https://skipi.app/refunds/)
