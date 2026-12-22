@@ -139,6 +139,8 @@ ALLOWED_HOSTS = {
     "account.skipi.app",
     # страница курсов академии (owner 18.12.2026: с сайта к курсам не вело ничего)
     "academy.skipi.app",
+    # список проектов Skipi (owner 22.12.2026: в шапке главной «What is Skipi» и «Projects»)
+    "projects.skipi.app",
     "skipi.app",
     "fonts.googleapis.com",
     "fonts.gstatic.com",
@@ -1586,9 +1588,10 @@ check("HV5 journey.css: две колонки с 900 px («brand card» / «badg
 # PC (owner 15.12.2026, дело 799): «зашёл на сайт, и ничто не привело меня к Draft Survey для компьютера. Помимо основного
 # Skipi на сайте нужен каталог приложений и других продуктов, которые мы выпускаем отдельно». Путь гостя:
 # главная → «Products» → Draft Survey → загрузчик своей системы или «открыть в браузере».
+# С 22.12.2026 «Products» стоит в нижней строке ссылок главной (см. PJ ниже), путь тот же.
 for _loc in ("index.html", "en/index.html"):
-    check(f"PC1 {_loc}: на входе видна ссылка «Products» → /products/",
-          '<a class="ghost" href="/products/">Products</a>' in main_of(read(_loc)))
+    check(f"PC1 {_loc}: на входе видна ссылка «Products» → /products/ (нижняя строка ссылок)",
+          '<a class="quiet" href="/products/">Products</a>' in read(_loc).split('<footer class="whisper">', 1)[-1])
 _pc = read("products/index.html") if (ROOT / "products/index.html").exists() else ""
 check("PC2 /products/: каталог отдельно выпускаемых продуктов — Draft Survey ведёт на свою страницу и в браузер",
       bool(_pc) and '<link rel="canonical" href="https://skipi.app/products/">' in _pc
@@ -1603,9 +1606,22 @@ check("PC4 /products/: основной Skipi стоит отдельно и в�
       'href="/downloads"' in _pc and "<loc>https://skipi.app/products/</loc>" in read("sitemap.xml"))
 # CR (owner 18.12.2026: «зашел на страницу курсов и не вижу на продаже» / «skipi.app view courses»; ответ на странице решений —
 # «отдельная страница курсов на skipi.app с ценами»): путь гостя — главная → «Courses» → /courses/ с ценами → страница курса академии.
-for _loc in ("index.html", "en/index.html"):
-    check(f"CR1 {_loc}: на входе видна ссылка «Courses» на страницу курсов сайта",
-          '<a class="ghost" href="/courses/">Courses</a>' in main_of(read(_loc)))
+# С 22.12.2026 «Courses» в шапке главной нет: курсы — проект Skipi Academy в списке projects.skipi.app, который ведёт на
+# /courses/ (сервер аккаунтов, company_projects.HOUSE_PROJECTS); на сайте /courses/ по-прежнему открывается из каталога /products/.
+# PJ (owner 22.12.2026, по снимку главной: «справа вверху должно быть what is skipi. и projects. ведь марин ресирч и сюрвееры
+# это проекты»; ответы в чате: в шапке только два пункта; «Projects» ведёт на projects.skipi.app, где сверху список действующих
+# проектов — Skipi Academy, сюрвейеры, Marine research; «Products» уходит в нижнюю строку, «Marine research» из неё убирается).
+for _loc, _story in (("index.html", "/story/"), ("en/index.html", "/en/story/")):
+    _h = read(_loc)
+    _nav = _h.split('<nav class="home-nav" aria-label="Sections">', 1)[-1].split("</nav>", 1)[0]
+    _links = re.findall(r'<a class="ghost" href="([^"]+)">([^<]+)</a>', _nav)
+    check(f"PJ1 {_loc}: в разделах главной два пункта — «What is Skipi» и «Projects» → projects.skipi.app",
+          _links == [(_story, "What is Skipi"), ("https://projects.skipi.app/", "Projects")] and _nav.count("<a ") == 2,
+          f"разделы: {_links}")
+    _foot = _h.split('<footer class="whisper">', 1)[-1]
+    check(f"PJ2 {_loc}: в нижней строке первой стоит «Products», «Marine research» там нет (он в списке проектов)",
+          _foot.split('<a class="quiet"', 2)[1].strip().startswith('href="/products/">Products</a>')
+          and "Marine research" not in _foot and "/research/" not in _foot)
 check("CR2 /products/: академия стоит в каталоге и ведёт на /courses/; цены — только на странице курсов",
       'id="courses"' in _pc and 'href="/courses/">Courses and prices' in _pc
       and "$" not in _pc.split('id="courses"', 1)[-1].split("</article>", 1)[0])
