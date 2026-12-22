@@ -127,7 +127,9 @@ CONTOURS = {
 SCENES = ("prologue", "assistant", "apps", "contours", "start")
 
 # бюджеты слов: сдержанность как механический инвариант
-ENTRY_WORD_BUDGET = 40   # <main> входной страницы
+# 22.12.2026 (дело 964): владелец выбрал двухколоночный макет № 3 — у каждой роли в карточке подпись в четыре-шесть слов и строка
+# «Already have an account? Log in»; вход остаётся одним экраном, запас слов поднят с 40 до 60.
+ENTRY_WORD_BUDGET = 60   # <main> входной страницы
 SCENE_WORD_BUDGET = 60   # каждая сцена story
 
 # разрешённые внешние хосты (href/src). Новых CDN не появляется.
@@ -1552,6 +1554,34 @@ _jc = read("assets/journey.css")
 check("FT1 journey.css: на узком и низком экране футер не закреплён поверх содержимого",
       "@media (max-width: 520px), (max-height: 560px) {\n    .whisper {\n        position: static;" in _jc
       and ".entry { padding-bottom: 13rem; }" not in _jc)
+
+# HV (дело 964, владелец 22.12.2026: «мне понравилось это. давай это доработаем. но сохраним наш шрифт» → «давай это установим»):
+# главная — двухколоночный макет № 3. Слева имя и строка о продукте, справа карточка «Start using Skipi as:» с подписью у каждой
+# роли; на телефоне — одной колонкой: имя, карточка, разделы, значки. Разметка идёт в телефонном порядке, шапка с именем — только
+# на широком экране. Шрифт Inter и цвета сайта остаются.
+_HV_NOTES = (("/seafarer/", "Seafarer", "Your sea career in one place"), ("/crewing/", "Crewing", "From vacancy to a signed crew"),
+             ("/chartering/", "Chartering", "Black Sea freight market"))
+for _loc in ("index.html", "en/index.html"):
+    _h = read(_loc); _m = main_of(_h)
+    _order = [_m.find(x) for x in ('class="home-brand"', 'class="home-card', 'class="home-nav"', 'class="fork-lead presence"')]
+    check(f"HV1 {_loc}: макет № 3 — шапка с именем над <main>, в <main> по порядку: имя, карточка, разделы, значки",
+          '<body class="entry-page home-v3">' in _h
+          and '<a class="home-logo" href="/" aria-label="Skipi home">' in _h.split("<main", 1)[0]
+          and all(i >= 0 for i in _order) and _order == sorted(_order),
+          f"порядок блоков в <main>: {_order}")
+    check(f"HV2 {_loc}: в карточке три роли, у каждой подпись",
+          all(f'<a class="cta cta-outline" href="{u}"><span class="role">{r}</span> <span class="role-note">{n}</span></a>' in _m
+              for u, r, n in _HV_NOTES))
+_hv = main_of(read("index.html"))
+check("HV3 index.html: в карточке место для вошедшего стоит первым, строка входа — последней",
+      '<div class="home-signed" data-signed-in-slot hidden></div>' in _hv
+      and '<p class="home-login">Already have an account? <a class="ghost" href="https://account.skipi.app/">Log in</a></p>' in _hv
+      and 0 <= _hv.find("data-signed-in-slot") < _hv.find('id="fork-lead"') < _hv.find('class="home-login"') < _hv.find('class="home-nav"'))
+check("HV4 signed-in.js: на главной «Signed in as…» и «Open Skipi web» ложатся в карточку, строка «Already have an account?» уходит",
+      'document.querySelector("[data-signed-in-slot]")' in _si_js and '"signed-in-card"' in _si_js and '".home-login"' in _si_js)
+check("HV5 journey.css: две колонки с 900 px («brand card» / «badges card»), футер главной стоит после содержимого",
+      'grid-template-areas: "brand card" "badges card";' in _jc and "@media (min-width: 900px) {" in _jc
+      and ".home-v3 .whisper {\n    position: static;" in _jc)
 
 # PC (owner 15.12.2026, дело 799): «зашёл на сайт, и ничто не привело меня к Draft Survey для компьютера. Помимо основного
 # Skipi на сайте нужен каталог приложений и других продуктов, которые мы выпускаем отдельно». Путь гостя:
