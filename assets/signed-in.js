@@ -31,6 +31,16 @@
             box.appendChild(who);
             box.appendChild(link("cta cta-bar", ACCOUNT + "/", "Open Skipi web"));
             box.appendChild(link("signed-in-desktop", "/downloads", "Desktop app"));
+            /* Дело 964: на главной (макет № 3) кто вошёл и вход в Skipi веб стоят в карточке над «Start using Skipi as:»,
+               а строка «Already have an account? Log in» уходит целиком. */
+            var slot = document.querySelector("[data-signed-in-slot]");
+            if (slot) {
+                box.classList.add("signed-in-card");
+                slot.appendChild(box);
+                slot.hidden = false;
+                document.querySelectorAll(".home-login").forEach(function (p) { p.classList.add("signed-in-gone"); });
+                return;
+            }
             var bar = document.querySelector(".voyage-bar");
             if (bar) { bar.appendChild(box); }
             else { box.classList.add("signed-in-corner"); document.body.appendChild(box); }

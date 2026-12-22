@@ -433,3 +433,172 @@ footer.legal-foot {
     .signed-in-who { display: none; }
     .signed-in { gap: 0.7rem; }
 }
+
+/* ── главная: двухколоночный макет № 3 (дело 964; владелец 22.12.2026: «мне понравилось это. давай это доработаем. но
+      сохраним наш шрифт» → «давай это установим»). Слева имя и строка о продукте, справа карточка «Start using Skipi as:»;
+      у вошедшего в карточке сверху — кто вошёл и вход в Skipi веб (signed-in.js). На телефоне — одной колонкой: имя,
+      карточка, разделы, значки. Разметка идёт в телефонном порядке; с 900 px разделы стоят в шапке справа. ── */
+body.home-v3 {
+    --home-soft:  #5d6f81;   /* мелкий текст карточки и футера: темнее --muted, читается и на белом, и на карточке */
+    --home-card:  #f6f9fb;
+    --home-under: #b9c7d4;
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+.home-head { display: none; border-bottom: 1px solid var(--hairline); }
+.home-head-inner {
+    max-width: 1260px;   /* 1180 + поля по 40: имя и разделы стоят по краям этой полосы */
+    height: 72px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+}
+.home-logo { display: inline-flex; align-items: center; min-height: 44px; font-size: 24px; font-weight: 800; letter-spacing: -0.045em; color: var(--ink); }
+.home-logo .dot { color: var(--accent); }
+
+.home-main {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
+    padding: 40px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+.home-v3 .kicker { font-size: 11px; color: var(--home-soft); }
+.home-v3 .wordmark { font-size: 76px; margin: 14px 0 0 -3px; }
+.home-v3 .entry-line { max-width: 30ch; margin: 18px 0 26px; font-size: 16.5px; text-wrap: wrap; }
+
+.home-card {
+    width: 100%;
+    padding: 18px;
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    background: var(--home-card);
+    text-align: left;
+}
+.home-card .fork-lead { margin: 0 0 12px; font-size: 14.5px; color: var(--home-soft); }
+.home-card .entry-fork { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 0; }
+.home-card .cta.cta-outline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 56px;
+    padding: 6px 18px;
+    background: #fff;
+    font-size: 16px;
+    text-align: left;
+}
+.home-card .cta.cta-outline:hover { background: var(--accent-dk); transform: none; }
+.home-card .role { color: var(--accent-dk); font-weight: 600; font-size: 16px; }
+.home-card .role-note { color: var(--home-soft); font-weight: 400; font-size: 12.5px; text-align: right; }
+.home-card .cta.cta-outline:hover .role,
+.home-card .cta.cta-outline:hover .role-note { color: #fff; }
+
+.home-login {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 8px;
+    font-size: 14.5px;
+    color: var(--body);
+}
+/* текстовые ссылки макета: «Log in», разделы на телефоне, «Desktop app» */
+.home-v3 .home-login .ghost,
+.home-v3 .home-nav .ghost,
+.home-v3 .signed-in-card .signed-in-desktop {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--home-under);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.home-v3 .home-login .ghost:hover,
+.home-v3 .home-nav .ghost:hover,
+.home-v3 .signed-in-card .signed-in-desktop:hover {
+    color: var(--accent-dk);
+    text-decoration-color: currentColor;
+    transform: none;
+}
+.home-nav { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }
+.home-v3 .fork-lead.presence { margin-top: 14px; gap: 6px 10px; }
+
+/* у вошедшего (signed-in.js кладёт блок в [data-signed-in-slot]) */
+.home-signed { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+.signed-in.signed-in-card { flex-direction: column; align-items: stretch; gap: 0; font-size: 14.5px; color: var(--body); }
+.signed-in-card .signed-in-who { display: block; max-width: none; margin-bottom: 12px; }
+.signed-in-card .signed-in-who b { color: var(--ink); }
+.signed-in-card .cta.cta-bar { justify-content: center; min-height: 54px; padding: 0 22px; font-size: 16px; }
+.signed-in-card .cta.cta-bar:hover { transform: none; }
+.signed-in-card .signed-in-desktop { align-self: center; }
+
+.home-v3 .whisper {
+    position: static;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 16px 24px;
+    border-top: 1px solid var(--hairline);
+    background: var(--paper);
+    text-align: center;
+}
+.home-v3 .whisper .quiet-links { justify-content: center; gap: 6px 16px; }
+.home-v3 .whisper .quiet { font-size: 13px; color: var(--home-soft); }
+.home-v3 .whisper .legal-line { margin-top: 0; font-size: 11.5px; color: var(--home-soft); }
+.home-v3 .whisper .legal-line a { color: var(--home-soft); }
+
+@media (min-width: 900px) {
+    .home-head { display: block; }
+    .home-main {
+        max-width: none;
+        padding: 40px;
+        display: grid;
+        grid-template-columns: minmax(0, 440px) minmax(0, 420px);
+        grid-template-areas: "brand card" "badges card";
+        column-gap: clamp(40px, 7.3vw, 104px);
+        justify-content: center;
+        align-content: center;
+    }
+    .home-brand { grid-area: brand; align-self: end; }
+    .home-card { grid-area: card; align-self: center; padding: clamp(20px, 2.2vw, 28px); }
+    .home-v3 .fork-lead.presence { grid-area: badges; align-self: start; justify-content: flex-start; margin-top: 0; gap: 9px 14px; }
+    .home-v3 .kicker { font-size: 11.5px; }
+    .home-v3 .wordmark { font-size: clamp(100px, 10.6vw, 136px); margin: 16px 0 0 -6px; }
+    .home-v3 .entry-line { max-width: 24ch; margin: 26px 0 30px; font-size: 20px; }
+    .home-card .cta.cta-outline { min-height: 52px; padding: 6px 22px; }
+    .home-card .role-note { font-size: 13px; }
+    .signed-in-card .cta.cta-bar { min-height: 52px; }
+    .home-nav {
+        position: absolute;
+        top: 0;
+        right: max(40px, calc((100% - 1260px) / 2 + 40px));
+        height: 72px;
+        margin: 0;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 30px;
+    }
+    .home-v3 .home-nav .ghost { text-decoration: none; }
+    .home-v3 .whisper { padding: 18px 24px 22px; }
+}
+
