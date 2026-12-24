@@ -742,6 +742,11 @@ check("AI1 /ai/: страница коннектора называет адре
       all(s in read("ai/index.html") for s in (
           "https://mcp.skipi.app/mcp", "Linked devices", "/privacy.html"))
       and "/ai/" in read("privacy.html") and "/ai/" in read("sitemap.xml"))
+# Дело 821 (24.12.2026): первым 100 аккаунтам «Фрахтования» первый год бесплатен (дело 977), форма регистрации называет
+# год — страница коннектора не должна обещать новому аккаунту только 14 дней.
+check("AI2 /ai/: новому аккаунту Chartering назван бесплатный первый год для первых 100 и 14 дней после них",
+      "first 100 Chartering accounts get the first year free" in read("ai/index.html")
+      and "it starts with a 14-day trial" not in read("ai/index.html"))
 
 # Витрина называла Skipi Assistant просто «free» и не упоминала PRO,
 # тогда как PRO продавался тем же PayPal-флоу (флот: paid_price_usd=5
