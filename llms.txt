@@ -1,6 +1,6 @@
 # Skipi
 
-> Skipi is an online maritime workspace: one app for seafarers, crewing companies, chartering desks and companies that offer something to seafarers — on the phone, on desktop and in the browser. Seafarers use it free; Crewing and Chartering cost USD 19.99 per month after a 14-day trial. Operated by SKIPI LTD (England and Wales, Company No. 17433479).
+> Skipi is an online maritime workspace: one app for seafarers, crewing companies, chartering desks and companies that offer something to seafarers — on the phone, on desktop and in the browser. Seafarers use it free; Crewing and Chartering cost USD 19.99 per month after a free period (the first year for the first 100 accounts of each, a 14-day trial after those). Operated by SKIPI LTD (England and Wales, Company No. 17433479).
 
 The full description in one file: https://skipi.app/llms-full.txt
 

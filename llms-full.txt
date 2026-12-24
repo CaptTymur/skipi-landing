@@ -17,8 +17,8 @@ The interface is in English by default; other languages follow the device langua
 An account has one profile type, chosen once at registration. One account = one type = one email address.
 
 - Seafarer — free. Documents, sea service, CV, jobs, ports. Register: https://account.skipi.app/register?profile=seafarer
-- Crewing — USD 19.99 per month after a 14-day trial. Vacancies, replies, candidates and their documents. Register: https://account.skipi.app/register?profile=crewing
-- Chartering — USD 19.99 per month after a 14-day trial. Live freight market, matching, own circulations, counterparties. Register: https://account.skipi.app/register?profile=chartering
+- Crewing — USD 19.99 per month after the free period: the first year free for the first 100 accounts, a 14-day trial after those. Vacancies, replies, candidates and their documents. Register: https://account.skipi.app/register?profile=crewing
+- Chartering — USD 19.99 per month after the free period: the first year free for the first 100 accounts, a 14-day trial after those. Live freight market, matching, own circulations, counterparties. Register: https://account.skipi.app/register?profile=chartering
 - Company — for a business or an author with a project for seafarers (a course, a service, a product). One company can have several projects. Register: https://account.skipi.app/register?profile=company
 
 Sign-in is by email and password, or with Apple or Google. Registration is confirmed by a code sent to the email address.
@@ -40,7 +40,7 @@ Page: https://skipi.app/seafarer/
 
 A crewing company's workplace: publish a vacancy once, seafarers see it in the Skipi jobs feed and reply from their profile. A reply arrives with the seafarer's CV and sea service; it can be compared with what the vacancy requires. Every candidate has a stage, so the team sees who is waiting, who is cleared and what is still missing. A crewing agency sees a seafarer's data only when the seafarer responds to its job or allows access to documents.
 
-Starts with a 14-day trial, no card asked; then USD 19.99 per month. Page: https://skipi.app/crewing/
+The first 100 accounts get the first year free; after those, an account starts with a 14-day trial. No card asked. Then USD 19.99 per month. Page: https://skipi.app/crewing/
 
 ## Skipi for chartering
 
@@ -53,7 +53,7 @@ A chartering desk for shipbrokers and chartering companies, built around the Bla
 - Letters — Skipi prepares the letter; the broker sends it from their own mail.
 - Vessel database (key: IMO number) and port database (key: UN/LOCODE).
 
-Starts with a 14-day trial, no card asked; then USD 19.99 per month. Page: https://skipi.app/chartering/
+The first 100 accounts get the first year free; after those, an account starts with a 14-day trial. No card asked. Then USD 19.99 per month. Page: https://skipi.app/chartering/
 
 ## Skipi Projects — reaching seafarers
 
@@ -99,8 +99,8 @@ Details: https://skipi.app/ai/
 ## Prices, billing and refunds
 
 - Seafarer — free.
-- Crewing — USD 19.99 per month, plus tax where it applies; 14-day trial without a card.
-- Chartering — USD 19.99 per month, plus tax where it applies; 14-day trial without a card.
+- Crewing — USD 19.99 per month, plus tax where it applies; the first year free for the first 100 accounts, a 14-day trial after those, no card asked.
+- Chartering — USD 19.99 per month, plus tax where it applies; the first year free for the first 100 accounts, a 14-day trial after those, no card asked.
 - One subscription is one person; there is no team plan yet.
 - Billed monthly, cancel anytime, full refund within 14 days.
 
@@ -138,7 +138,7 @@ SKIPI LTD · Registered in England and Wales · Company No. 17433479 · Register
 
 **Is Skipi free for seafarers?** Yes. Skipi for seafarers is free: documents with expiry dates, sea service, CV, jobs and port notes. No payment details are asked.
 
-**How much do Skipi Crewing and Skipi Chartering cost?** USD 19.99 per month each, plus tax where it applies, after a 14-day trial that does not ask for a card.
+**How much do Skipi Crewing and Skipi Chartering cost?** USD 19.99 per month each, plus tax where it applies, after the free period: the first 100 Crewing accounts and the first 100 Chartering accounts get the first year free, after those an account starts with a 14-day trial. No card is asked either way.
 
 **How can a business reach seafarers through Skipi?** Register a Company account at account.skipi.app, describe the project — a course, a service or a product — and submit it for review through Skipi Projects (projects.skipi.app).
 
