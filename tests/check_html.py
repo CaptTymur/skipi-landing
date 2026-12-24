@@ -939,6 +939,15 @@ check("PAY19 платный план не назван именем мобиль
       not tier_hits and not priced_app,
       f"тир приложения: {tier_hits}; платный заголовок: {priced_app}")
 
+# ── FY1 (24.12.2026, дело 821, слово владельца «везде: первым 100 — год, дальше 14 дней») ─────────
+# Страницы профилей, раздел для ИИ и /invest/ не называют 14 дней без бесплатного года первым 100 аккаунтам.
+fy_bad = [f for f in ("chartering/index.html", "crewing/index.html", "for-ai-assistants/index.html", "llms.txt",
+                      "llms-full.txt", "invest/index.html", "ai/index.html")
+          if "14-day trial" in read(f) and "first 100" not in read(f)
+          or re.search(r"(Start with|Starts with|after) a 14-day trial", read(f))]
+check("FY1 бесплатный год первым 100 аккаунтам назван везде, где назван 14-дневный срок (кроме юридических страниц)",
+      not fy_bad, f"только 14 дней: {fy_bad}")
+
 # ── PAY20 (06.09): триал не обещает списания по окончании ─────────
 # terms §13 обещал «If the trial is not cancelled before it ends, the paid
 # subscription begins and the first payment is taken», тогда как в каталоге
