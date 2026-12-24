@@ -732,7 +732,7 @@ check("PAY10 terms.html и privacy.html: приоритетные рынки б�
 # 24.11.2026: в privacy §8/§11 добавлена передача данных ИИ-ассистенту,
 # которого подключает сам пользователь (страница /ai/) — дата политики
 # сдвинута; terms не менялись.
-LAST_UPDATED = {"terms.html": "Last updated: December 17, 2026",
+LAST_UPDATED = {"terms.html": "Last updated: December 24, 2026",
                 "privacy.html": "Last updated: December 17, 2026"}
 stale = [f for f, line in LAST_UPDATED.items() if line not in read(f)]
 check(f"PAY11 terms.html и privacy.html: строка даты обновлена "
@@ -789,7 +789,8 @@ check("PAY13 «App Store review» нет ни в одном html сайта (п�
 # AUDIT-2026-09-05-pricing-three-skus-prep.md §C3.
 FREE_OK = ("Seafarer &mdash; free",     # абзац Plans: «Skipi Seafarer &mdash; free.»
            "for seafarers is free",     # lede/meta/og (17.12.2026, дело 612)
-           "free trial")
+           "free trial",
+           "first year free")           # 24.12.2026, дело 821: бесплатный год первым 100 аккаунтам
 html = read("pricing/index.html")
 rest = re.sub(r"<style\b.*?</style>", " ", html, flags=re.S | re.I)
 for ok in FREE_OK:
